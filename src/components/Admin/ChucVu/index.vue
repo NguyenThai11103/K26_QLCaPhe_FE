@@ -2,7 +2,7 @@
     <div class="container-fluid">
         <div class="row g-3">
             <div class="col-12 col-lg-4">
-                <div class="card h-100 radius-10 border-top border-0 border-3 border-info shadow-sm">
+                <div class="card  radius-10 border-top border-0 border-3 border-info shadow-sm">
                     <div class="card-header bg-white">
                         <h4 class="mt-2 mb-2"><b>THÊM CHỨC VỤ</b></h4>
                     </div>
@@ -47,19 +47,24 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="text-center">
-                                    <th class="align-middle">1</th>
-                                    <td class="align-middle">Quản Lý</td>
-                                    <td class="align-middle">quan-ly</td>
-                                    <td class="align-middle"><button class="btn btn-success w-100 ">Hoạt
-                                            Động</button></td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary " data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger " data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
+                                <template v-for="(value,index) in list_chuc_vu" :key="index">
+                                    <tr class="text-center">
+                                        <th class="align-middle">{{ index + 1 }}</th>
+                                        <td class="align-middle">{{ value.ten_chuc_vu }}</td>
+                                        <td class="align-middle">{{ value.slug }}</td>
+                                        <td class="align-middle">
+                                            <button v-if="value.tinh_trang == 1" class="btn btn-success w-100 ">Hoạt
+                                                Động</button>
+                                            <button v-else class="btn btn-secondary w-100 ">Tạm Tắt</button>
+                                        </td>
+                                        <td class="align-middle d-flex justify-content-center gap-2">
+                                            <button class="btn btn-primary " data-bs-toggle="modal"
+                                                data-bs-target="#updateModal">Cập nhật</button>
+                                            <button class="btn btn-danger " data-bs-toggle="modal"
+                                                data-bs-target="#deleteModal">Xóa</button>
+                                        </td>
+                                    </tr>
+                                </template>
                             </tbody>
                         </table>
                     </div>
@@ -76,21 +81,21 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                     <div class="mb-2">
-                            <label>Tên Chức Vụ</label>
-                            <input type="text" class="form-control mt-2" placeholder="Nhập tên chức vụ">
-                        </div>
-                        <div class="mb-2">
-                            <label>Slug Chức Vụ</label>
-                            <input type="text" class="form-control mt-2" placeholder="Slug (tự động từ tên)">
-                        </div>
-                        <div class="mb-2">
-                            <label>Tình Trạng</label>
-                            <select class="form-control mt-2">
-                                <option value="1" selected>Hoạt Động</option>
-                                <option value="0">Tạm Tắt</option>
-                            </select>
-                        </div>
+                    <div class="mb-2">
+                        <label>Tên Chức Vụ</label>
+                        <input type="text" class="form-control mt-2" placeholder="Nhập tên chức vụ">
+                    </div>
+                    <div class="mb-2">
+                        <label>Slug Chức Vụ</label>
+                        <input type="text" class="form-control mt-2" placeholder="Slug (tự động từ tên)">
+                    </div>
+                    <div class="mb-2">
+                        <label>Tình Trạng</label>
+                        <select class="form-control mt-2">
+                            <option value="1" selected>Hoạt Động</option>
+                            <option value="0">Tạm Tắt</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
@@ -122,8 +127,26 @@
     </div>
 </template>
 <script>
+import axios from 'axios';
 export default {
-    name: 'ChucVu'
+    data() {
+        return {
+            list_chuc_vu: [],
+        }
+    },
+    mounted() {
+        this.loadDataChucVu();
+    },
+    methods: {
+        loadDataChucVu() {
+            axios
+                .get('http://127.0.0.1:8000/api/admin/chuc-vu/get-data')
+                .then((res) => {
+                    this.list_chuc_vu = res.data.data;
+                })
+        },
+
+    },
 }
 </script>
 <style></style>

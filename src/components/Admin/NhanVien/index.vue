@@ -2,13 +2,13 @@
     <div class="container-fluid">
         <div class="row g-3">
             <div class="col-12 col-lg-4">
-                <div class="card h-100 radius-10 border-top border-0 border-3 border-info">
-                    <div class="card-header bg-white text-center">
+                <div class="card radius-10 border-top border-0 border-3 border-info">
+                    <div class="card-header bg-white ">
                         <h5 class="mt-2 mb-2"><b>THÊM MỚI NHÂN VIÊN</b></h5>
                     </div>
                     <div class="card-body">
                         <div class="mb-2">
-                            <label >Họ và Tên</label>
+                            <label>Họ và Tên</label>
                             <input type="text" class="form-control mt-2" placeholder="Nhập vào họ và tên">
                         </div>
                         <div class="mb-2">
@@ -31,7 +31,7 @@
                                 <option value="2">Nhân Viên</option>
                             </select>
                         </div>
-                        <div >
+                        <div>
                             <label>Tình Trạng</label>
                             <select class="form-control mt-2">
                                 <option value="1" selected>Hoạt Động</option>
@@ -47,7 +47,7 @@
 
             <div class="col-12 col-lg-8">
                 <div class="card radius-10 border-top border-0 border-3 border-info">
-                    <div class="card-header bg-white text-center">
+                    <div class="card-header bg-white ">
                         <h5 class="mt-2 mb-2"><b>DANH SÁCH NHÂN VIÊN</b></h5>
                     </div>
                     <div class="card-body table-responsive">
@@ -64,84 +64,25 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <th class="align-middle text-center">1</th>
-                                    <td class="align-middle">Nguyễn Văn A</td>
-                                    <td class="align-middle">nguyenvana@example.com</td>
-                                    <td class="align-middle">0912345678</td>
-                                    <td class="align-middle">Quản Lý</td>
-                                    <td class="align-middle"><button class="btn btn-success w-100 btn-sm">Hoạt
-                                            Động</button></td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th class="align-middle text-center">2</th>
-                                    <td class="align-middle">Trần Thị B</td>
-                                    <td class="align-middle">tranthib@example.com</td>
-                                    <td class="align-middle">0987654321</td>
-                                    <td class="align-middle">Nhân Viên</td>
-                                    <td class="align-middle"><button class="btn btn-warning w-100 btn-sm">Tạm
-                                            Dừng</button></td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th class="align-middle text-center">3</th>
-                                    <td class="align-middle">Nguyễn Văn C</td>
-                                    <td class="align-middle">nguyenvanc@example.com</td>
-                                    <td class="align-middle">0912345678</td>
-                                    <td class="align-middle">Quản Lý</td>
-                                    <td class="align-middle">
-                                        <button class="btn btn-success w-100 btn-sm">Hoạt Động</button>
-                                    </td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th class="align-middle text-center">4</th>
-                                    <td class="align-middle">Lê Thị D</td>
-                                    <td class="align-middle">lethid@example.com</td>
-                                    <td class="align-middle">0977888999</td>
-                                    <td class="align-middle">Nhân Viên</td>
-                                    <td class="align-middle">
-                                        <button class="btn btn-warning w-100 btn-sm">Tạm Dừng</button>
-                                    </td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
-                                <tr >
-                                    <th class="align-middle text-center">5</th>
-                                    <td class="align-middle">Phạm Văn E</td>
-                                    <td class="align-middle">phamvane@example.com</td>
-                                    <td class="align-middle">0933555777</td>
-                                    <td class="align-middle">Admin</td>
-                                    <td class="align-middle">
-                                        <button class="btn btn-success w-100 btn-sm">Hoạt Động</button>
-                                    </td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger btn-sm" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
+                                <template v-for="(value, index) in list_nhan_vien" :key="index">
+                                    <tr class="text-center">
+                                        <th class="align-middle text-center">{{ index + 1 }}</th>
+                                        <td class="align-middle">{{ value.ho_va_ten }}</td>
+                                        <td class="align-middle">{{ value.email }}</td>
+                                        <td class="align-middle">{{ value.so_dien_thoai }}</td>
+                                        <td class="align-middle">{{ value.ten_chuc_vu }}</td>
+                                        <td class="align-middle">
+                                            <button v-if="value.tinh_trang == 1" class="btn btn-success w-100 btn-sm">Hoạt Động</button>
+                                            <button v-else class="btn btn-secondary w-100 btn-sm">Tạm Tắt</button>
+                                        </td>
+                                        <td class="align-middle d-flex justify-content-center gap-2">
+                                            <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#updateModal">Cập nhật</button>
+                                            <button class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#deleteModal">Xóa</button>
+                                        </td>
+                                    </tr>
+                                </template>
                             </tbody>
                         </table>
                     </div>
@@ -220,8 +161,26 @@
     </div>
 </template>
 <script>
+import axios from 'axios';
 export default {
-    name: 'NhanVien'
+    data() {
+        return {
+            list_nhan_vien: [],
+        }
+    },
+    mounted() {
+        this.loadDataNhanVien();
+    },
+    methods: {
+        loadDataNhanVien() {
+            axios
+                .get('http://127.0.0.1:8000/api/admin/nhan-vien/get-data')
+                .then((res) => {
+                    this.list_nhan_vien = res.data.data;
+                })
+        },
+
+    },
 }
 </script>
 <style></style>

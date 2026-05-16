@@ -2,7 +2,7 @@
     <div class="container-fluid">
         <div class="row g-3">
             <div class="col-12 col-lg-4">
-                <div class="card h-100 radius-10 border-top border-0 border-3 border-info">
+                <div class="card radius-10 border-top border-0 border-3 border-info">
                     <div class="card-header bg-white text-center">
                         <h5 class="mt-2 mb-2"><b>THÊM NHÀ CUNG CẤP</b></h5>
                     </div>
@@ -54,90 +54,33 @@
                                     <th>Tên Nhà Cung Cấp</th>
                                     <th>Email</th>
                                     <th>Số Điện Thoại</th>
+                                    <th>Người Liên Hệ</th>
                                     <th>Tình Trạng</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="">
-                                    <th class="align-middle text-center">1</th>
-                                    <td class="align-middle">Công Ty Cà Phê Highlands Supply</td>
-                                    <td class="align-middle">contact@highlandssupply.com</td>
-                                    <td class="align-middle">0901122334</td>
-                                    <td class="align-middle">
-                                        <button class="btn btn-success w-100">Hoạt Động</button>
-                                    </td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary" data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
+                                <template v-for="(value, index) in list_nha_cung_cap" :key="index">
+                                    <tr class="text-center">
+                                        <th class="align-middle text-center">{{ index + 1 }}</th>
+                                        <td class="align-middle">{{ value.ten_nha_cung_cap }}</td>
+                                        <td class="align-middle">{{ value.email }}</td>
+                                        <td class="align-middle">{{ value.so_dien_thoai }}</td>
+                                        <td class="align-middle">{{ value.nguoi_lien_he }}</td>
+                                        <td>
+                                            <button v-if="value.tinh_trang == 1"
+                                                class="btn btn-success w-100 btn-sm">Hoạt Động</button>
+                                            <button v-else class="btn btn-secondary w-100 btn-sm">Tạm Tắt</button>
+                                        </td>
+                                        <td class="align-middle d-flex justify-content-center gap-2">
+                                            <button class="btn btn-primary" data-bs-toggle="modal"
+                                                data-bs-target="#updateModal">Cập nhật</button>
+                                            <button class="btn btn-danger" data-bs-toggle="modal"
+                                                data-bs-target="#deleteModal">Xóa</button>
+                                        </td>
+                                    </tr>
+                                </template>
 
-                                <tr class="">
-                                    <th class="align-middle text-center">2</th>
-                                    <td class="align-middle">Công Ty Nguyên Liệu Coffee Bean Việt</td>
-                                    <td class="align-middle">support@coffeebeanviet.com</td>
-                                    <td class="align-middle">0911223344</td>
-                                    <td class="align-middle">
-                                        <button class="btn btn-secondary w-100">Tạm Khóa</button>
-                                    </td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary" data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
-
-                                <tr class="">
-                                    <th class="align-middle text-center">3</th>
-                                    <td class="align-middle">Công Ty Phân Phối Cà Phê Aroma</td>
-                                    <td class="align-middle">aroma@gmail.com</td>
-                                    <td class="align-middle">0922334455</td>
-                                    <td class="align-middle">
-                                        <button class="btn btn-success w-100">Hoạt Động</button>
-                                    </td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary" data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
-
-                                <tr class="">
-                                    <th class="align-middle text-center">4</th>
-                                    <td class="align-middle">Công Ty Máy Pha Cà Phê Barista Pro</td>
-                                    <td class="align-middle">baristapro@gmail.com</td>
-                                    <td class="align-middle">0933445566</td>
-                                    <td class="align-middle">
-                                        <button class="btn btn-success w-100">Hoạt Động</button>
-                                    </td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary" data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
-
-                                <tr class="">
-                                    <th class="align-middle text-center">5</th>
-                                    <td class="align-middle">Công Ty Bao Bì Ly Giấy Coffee Cup</td>
-                                    <td class="align-middle">coffeecup@gmail.com</td>
-                                    <td class="align-middle">0944556677</td>
-                                    <td class="align-middle">
-                                        <button class="btn btn-secondary w-100">Tạm Khóa</button>
-                                    </td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary" data-bs-toggle="modal"
-                                            data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -155,32 +98,32 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-2">
-                            <label>Tên Nhà Cung Cấp</label>
-                            <input type="text" class="form-control mt-2" placeholder="Nhập tên nhà cung cấp">
-                        </div>
-                        <div class="mb-2">
-                            <label>Email</label>
-                            <input type="email" class="form-control mt-2" placeholder="Nhập email">
-                        </div>
-                        <div class="mb-2">
-                            <label>Người Liên Hệ</label>
-                            <input type="text" class="form-control mt-2" placeholder="Nhập tên người liên hệ">
-                        </div>
-                        <div class="mb-2">
-                            <label>Số Điện Thoại</label>
-                            <input type="tel" class="form-control mt-2" placeholder="Nhập số điện thoại">
-                        </div>
-                        <div class="mb-2">
-                            <label>Địa Chỉ</label>
-                            <textarea class="form-control mt-2" rows="2" placeholder="Nhập địa chỉ"></textarea>
-                        </div>
-                        <div class="">
-                            <label>Tình Trạng</label>
-                            <select class="form-control mt-2">
-                                <option value="1" selected>Hoạt Động</option>
-                                <option value="0">Tạm Tắt</option>
-                            </select>
-                        </div>
+                        <label>Tên Nhà Cung Cấp</label>
+                        <input type="text" class="form-control mt-2" placeholder="Nhập tên nhà cung cấp">
+                    </div>
+                    <div class="mb-2">
+                        <label>Email</label>
+                        <input type="email" class="form-control mt-2" placeholder="Nhập email">
+                    </div>
+                    <div class="mb-2">
+                        <label>Người Liên Hệ</label>
+                        <input type="text" class="form-control mt-2" placeholder="Nhập tên người liên hệ">
+                    </div>
+                    <div class="mb-2">
+                        <label>Số Điện Thoại</label>
+                        <input type="tel" class="form-control mt-2" placeholder="Nhập số điện thoại">
+                    </div>
+                    <div class="mb-2">
+                        <label>Địa Chỉ</label>
+                        <textarea class="form-control mt-2" rows="2" placeholder="Nhập địa chỉ"></textarea>
+                    </div>
+                    <div class="">
+                        <label>Tình Trạng</label>
+                        <select class="form-control mt-2">
+                            <option value="1" selected>Hoạt Động</option>
+                            <option value="0">Tạm Tắt</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
@@ -212,8 +155,26 @@
     </div>
 </template>
 <script>
+import axios from 'axios';
 export default {
-    name: 'NhaCungCap'
+    data() {
+        return {
+            list_nha_cung_cap: [],
+        }
+    },
+    mounted() {
+        this.loadNhaCungCap();
+    },
+    methods: {
+        loadNhaCungCap() {
+            axios
+                .get('http://127.0.0.1:8000/api/admin/nha-cung-cap/get-data')
+                .then((res) => {
+                    this.list_nha_cung_cap = res.data.data;
+                })
+        },
+
+    },
 }
 </script>
 <style></style>

@@ -2,7 +2,7 @@
     <div class="container-fluid">
         <div class="row g-3">
             <div class="col-12 col-lg-4">
-                <div class="card h-100 border-0 border-top border-3  border-info shadow-sm">
+                <div class="card border-0 border-top border-3  border-info shadow-sm">
                     <div class="card-header bg-white">
                         <h4 class="mt-2 mb-2"><b>THÊM CÔNG THỨC</b></h4>
                     </div>

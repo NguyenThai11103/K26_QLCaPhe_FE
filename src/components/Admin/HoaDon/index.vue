@@ -21,34 +21,26 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="text-center">
-                                    <th class="align-middle">1</th>
-                                    <td class="align-middle">HD-001</td>
-                                    <td class="align-middle">Bàn 1</td>
-                                    <td class="align-middle">Nguyễn Văn C</td>
-                                    <td class="align-middle">500,000 VNĐ</td>
-                                    <td class="align-middle"><button class="btn btn-warning w-100 btn-sm">Chờ thanh
-                                            toán</button></td>
+                              <template v-for="(value,index) in list" :key="index">
+                                  <tr class="text-center">
+                                    <th class="align-middle">{{ index + 1 }}</th>
+                                    <td class="align-middle">{{ value.ma_hoa_don }}</td>
+                                    <td class="align-middle">{{ value.ten_ban }}</td>
+                                    <td class="align-middle">{{ value.ho_va_ten }}</td>
+                                    <td class="align-middle">{{ value.tong_tien }}</td>
+                                    <td class="align-middle">
+                                        <button v-if="value.tinh_trang == 1" class="btn btn-warning w-100">Chờ thanh
+                                            toán</button>
+                                        <button v-else class="btn btn-success w-100">Đã thanh toán</button>
+                                    </td>
                                     <td class="align-middle d-flex justify-content-center gap-2">
                                         
-                                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal">Xóa</button>
+                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#updateModal">Cập nhật</button>
+                                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Xóa</button>
                                     </td>
                                 </tr>
-                                <tr class="text-center">
-                                    <th class="align-middle">2</th>
-                                    <td class="align-middle">HD-002</td>
-                                    <td class="align-middle">Bàn 2</td>
-                                    <td class="align-middle">Trần Thị D</td>
-                                    <td class="align-middle">750,000 VNĐ</td>
-                                    <td class="align-middle"><button class="btn btn-success w-100 btn-sm">Đã thanh toán
-                                            </button></td>
-                                    <td class="align-middle d-flex justify-content-center gap-2">
-                                        
-                                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#updateModal">Cập nhật</button>
-                                        <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal">Xóa</button>
-                                    </td>
-                                </tr>
+                              </template>
+                        
                             </tbody>
                         </table>
                     </div>
@@ -162,8 +154,26 @@
 </template>
 
 <script>
+import axios from 'axios';
 export default {
-    name: 'HoaDon'
+    data() {
+        return {
+            list: [],
+        }
+    },
+    mounted() {
+        this.loadDataHoaDon();
+    },
+    methods: {
+        loadDataHoaDon() {
+            axios
+                .get('http://127.0.0.1:8000/api/admin/hoa-don/get-data')
+                .then((res) => {
+                    this.list = res.data.data;
+                })
+        },
+
+    },
 }
 </script>
 

@@ -1,9 +1,8 @@
 <template>
-  <div class="container-fluid py-4">
+  <div class="container-fluid ">
     <div class="row">
       <!-- FORM THÊM BÀN -->
       <div class="col-lg-4 mb-4">
-        
         <div class="card radius-10 border-top border-0 border-3 border-info shadow-sm">
           <div class="card-header bg-white text-center">
             <h4 class="fw-bold mt-2 mb-2">THÊM BÀN MỚI</h4>
@@ -34,7 +33,7 @@
             <div class="card-footer text-end">
               <button class="btn btn-primary ">Thêm bàn</button>
             </div>
-            
+
           </div>
         </div>
       </div>
@@ -46,12 +45,12 @@
             <h4 class="fw-bold mb-2 mt-2">DANH SÁCH BÀN</h4>
           </div>
           <div class="card-body">
-            
+
             <div class="d-flex mb-3">
               <input type="text" class="form-control me-2" placeholder="Tìm kiếm bàn...">
               <button class="btn btn-success text-nowrap">Tìm kiếm</button>
             </div>
-            
+
             <div class="table-responsive">
               <table class="table table-bordered text-center align-middle">
                 <thead>
@@ -64,27 +63,25 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <!-- DỮ LIỆU CỨNG MẪU -->
-                  <tr>
-                    <td>1</td>
-                    <td class="fw-semibold align-middle">Bàn số 01</td>
-                    <td class="align-middle">Khu vực tầng 1</td>
-                    <td><button class="btn btn-success " style="width: 200px;">Đang trống</button></td>
-                    <td>
-                      <button class="btn btn-outline-warning btn-sm me-2" data-bs-toggle="modal" data-bs-target="#editTableModal"><i class="fa-solid fa-pen"></i></button>
-                      <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteTableModal"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>2</td>
-                    <td class="fw-semibold align-middle">Bàn số 02</td>
-                    <td class="align-middle"> Khu vực sân vườn</td>
-                    <td><button class="btn btn-danger" style="width: 200px;">Đang sử dụng</button></td>
-                    <td>
-                      <button class="btn btn-outline-warning btn-sm me-2" data-bs-toggle="modal" data-bs-target="#editTableModal"><i class="fa-solid fa-pen"></i></button>
-                      <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteTableModal"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                  </tr>
+                  <template v-for="(value, index) in list_ban" :key="index">
+                    <tr>
+                      <td>{{ index + 1 }}</td>
+                      <td class="fw-semibold align-middle">{{ value.ten_ban }}</td>
+                      <td class="align-middle">{{ value.ten_khu_vuc }}</td>
+                      <td>
+                        <button v-if="value.tinh_trang == 1" class="btn btn-success w-100 btn-sm">Hoạt Động</button>
+                        <button v-else class="btn btn-secondary w-100 btn-sm">Tạm Tắt</button>
+                      </td>
+                      <td>
+                        <button class="btn btn-outline-warning btn-sm me-2" data-bs-toggle="modal"
+                          data-bs-target="#editTableModal"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
+                          data-bs-target="#deleteTableModal"><i class="fa-solid fa-trash"></i></button>
+                      </td>
+                    </tr>
+
+                  </template>
+
                 </tbody>
               </table>
             </div>
@@ -142,15 +139,28 @@
     </div>
   </div>
 </template>
-
 <script>
+import axios from 'axios';
 export default {
-    name: "BanIndex" 
+  data() {
+    return {
+      list_ban: [],
+    }
+  },
+  mounted() {
+    this.loadDataBan();
+  },
+  methods: {
+    loadDataBan() {
+      axios
+        .get('http://127.0.0.1:8000/api/admin/ban/get-data')
+        .then((res) => {
+          this.list_ban = res.data.data;
+        })
+    },
+
+  },
 }
 </script>
 
-<style scoped>
-.radius-10 {
-  border-radius: 10px;
-}
-</style>
+<style></style>
