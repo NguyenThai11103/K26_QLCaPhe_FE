@@ -9,15 +9,15 @@
                     <div class="card-body">
                         <div class=" mt-2 mb-3">
                             <label>Tên Khu Vực</label>
-                            <input type="text" class="form-control mt-2" placeholder="Nhập tên khu vực">
+                            <input v-model="create_khu_vuc.ten_khu_vuc" type="text" class="form-control mt-2" placeholder="Nhập tên khu vực">
                         </div>
                         <div class=" mt-2 mb-3">
                             <label>Mô Tả</label>
-                            <textarea class="form-control mt-2" rows="3" placeholder="Nhập mô tả khu vực"></textarea>
+                            <textarea v-model="create_khu_vuc.mo_ta" class="form-control mt-2" rows="3" placeholder="Nhập mô tả khu vực"></textarea>
                         </div>
                     </div>
                     <div class="card-footer text-end">
-                        <button class="btn btn-primary">Thêm Mới</button>
+                        <button @click="themKhuVucTinh()" class="btn btn-primary">Thêm Mới</button>
                     </div>
                 </div>
             </div>
@@ -39,85 +39,21 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="">
-                                    <th class="align-middle text-center">1</th>
-                                    <td class="align-middle">Tầng 1</td>
-                                    <td class="align-middle">Khu vực tầng trệt, không gian mở</td>
+                                <tr v-for="(value, index) in list_khu_vuc" :key="index">
+                                    <th class="align-middle text-center">{{ index + 1 }}</th>
+                                    <td class="align-middle">{{ value.ten_khu_vuc }}</td>
+                                    <td class="align-middle">{{ value.mo_ta }}</td>
                                     <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button class="btn btn-primary" data-bs-toggle="modal"
+                                        <button @click="edit_khu_vuc = Object.assign({}, value); index_edit = index" class="btn btn-primary" data-bs-toggle="modal"
                                             data-bs-target="#updateModal">
                                             Cập nhật
                                         </button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
+                                        <button @click="index_delete = index" class="btn btn-danger" data-bs-toggle="modal"
                                             data-bs-target="#deleteModal">
                                             Xóa
                                         </button>
                                     </td>
-                                    </tr>
-
-                                    <tr class="">
-                                        <th class="align-middle text-center">2</th>
-                                        <td class="align-middle">Tầng 2</td>
-                                        <td class="align-middle">Khu vực tầng 2, có điều hòa</td>
-                                        <td class="align-middle d-flex justify-content-center gap-2">
-                                            <button class="btn btn-primary" data-bs-toggle="modal"
-                                                data-bs-target="#updateModal">
-                                                Cập nhật
-                                            </button>
-                                            <button class="btn btn-danger" data-bs-toggle="modal"
-                                                data-bs-target="#deleteModal">
-                                                Xóa
-                                            </button>
-                                        </td>
-                                    </tr>
-
-                                    <tr class="">
-                                        <th class="align-middle text-center">3</th>
-                                        <td class="align-middle">Sân vườn</td>
-                                        <td class="align-middle">Khu vực ngoài trời, nhiều cây xanh</td>
-                                        <td class="align-middle d-flex justify-content-center gap-2">
-                                            <button class="btn btn-primary" data-bs-toggle="modal"
-                                                data-bs-target="#updateModal">
-                                                Cập nhật
-                                            </button>
-                                            <button class="btn btn-danger" data-bs-toggle="modal"
-                                                data-bs-target="#deleteModal">
-                                                Xóa
-                                            </button>
-                                        </td>
-                                    </tr>
-
-                                    <tr class="">
-                                        <th class="align-middle text-center">4</th>
-                                        <td class="align-middle">Phòng VIP 1</td>
-                                        <td class="align-middle">Phòng riêng sang trọng 1</td>
-                                        <td class="align-middle d-flex justify-content-center gap-2">
-                                            <button class="btn btn-primary" data-bs-toggle="modal"
-                                                data-bs-target="#updateModal">
-                                                Cập nhật
-                                            </button>
-                                            <button class="btn btn-danger" data-bs-toggle="modal"
-                                                data-bs-target="#deleteModal">
-                                                Xóa
-                                            </button>
-                                        </td>
-                                    </tr>
-
-                                    <tr class="">
-                                        <th class="align-middle text-center">5</th>
-                                        <td class="align-middle">Phòng VIP 2</td>
-                                        <td class="align-middle">Phòng riêng sang trọng 2</td>
-                                        <td class="align-middle d-flex justify-content-center gap-2">
-                                            <button class="btn btn-primary" data-bs-toggle="modal"
-                                                data-bs-target="#updateModal">
-                                                Cập nhật
-                                            </button>
-                                            <button class="btn btn-danger" data-bs-toggle="modal"
-                                                data-bs-target="#deleteModal">
-                                                Xóa
-                                            </button>
-                                        </td>
-                                    </tr>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -125,7 +61,6 @@
             </div>
         </div>
     </div>
-    <!-- Modal Update -->
     <div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -136,22 +71,21 @@
                 <div class="modal-body">
                     <div class=" mt-2 mb-3">
                             <label>Tên Khu Vực</label>
-                            <input type="text" class="form-control mt-2" placeholder="Nhập tên khu vực">
+                            <input v-model="edit_khu_vuc.ten_khu_vuc" type="text" class="form-control mt-2" placeholder="Nhập tên khu vực">
                         </div>
                         <div class=" mt-2 mb-3">
                             <label>Mô Tả</label>
-                            <textarea class="form-control mt-2" rows="3" placeholder="Nhập mô tả khu vực"></textarea>
+                            <textarea v-model="edit_khu_vuc.mo_ta" class="form-control mt-2" rows="3" placeholder="Nhập mô tả khu vực"></textarea>
                         </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-primary">Lưu thay đổi</button>
+                    <button @click="capNhatKhuVucTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal Delete -->
     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -166,15 +100,61 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-danger">Xác nhận xóa</button>
+                    <button @click="xoaKhuVucTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
                 </div>
             </div>
         </div>
     </div>
 </template>
+
 <script>
+import axios from 'axios';
 export default {
-    name: 'KhuVucBan'
+    name: 'KhuVucBan',
+    data() {
+        return {
+            list_khu_vuc: [],
+            create_khu_vuc: {
+                ten_khu_vuc: '',
+                mo_ta: ''
+            },
+            edit_khu_vuc: {},
+            index_edit: -1,
+            index_delete: -1
+        }
+    },
+    mounted() {
+        this.loadKhuVuc();
+    },
+    methods: {
+        loadKhuVuc() {
+            axios
+                .get('https://bek26.deloydz.io.vn/api/admin/khu-vuc-ban/get-data')
+                .then((res) => {
+                    this.list_khu_vuc = res.data.data;
+                })
+        },
+        themKhuVucTinh() {
+            this.list_khu_vuc.push({ ...this.create_khu_vuc });
+            alert("Thêm thành công (tĩnh)!");
+            this.create_khu_vuc = { ten_khu_vuc: '', mo_ta: '' };
+        },
+        capNhatKhuVucTinh() {
+            if (this.index_edit !== -1) {
+                this.list_khu_vuc[this.index_edit] = { ...this.edit_khu_vuc };
+                alert("Cập nhật thành công (tĩnh)!");
+                this.index_edit = -1;
+            }
+        },
+        xoaKhuVucTinh() {
+            if (this.index_delete !== -1) {
+                this.list_khu_vuc.splice(this.index_delete, 1);
+                alert("Xóa thành công (tĩnh)!");
+                this.index_delete = -1;
+            }
+        }
+    }
 }
 </script>
+
 <style></style>

@@ -11,8 +11,6 @@
                                 <i class="fa-solid fa-plus me-2"></i>Thêm Khách Hàng
                             </button>
                         </div>
-
-
                     </div>
                     <div class="card-body">
                         <div class="row mb-3">
@@ -36,112 +34,24 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="align-middle">
-                                    <th class="text-center">1</th>
-                                    <td>Nguyễn Văn A</td>
-                                    <td>nguyenvana@gmail.com</td>
-                                    <td class="text-center">0901234567</td>
+                                <tr v-for="(value, index) in list_Khach_Hang" :key="index" class="align-middle">
+                                    <th class="text-center">{{ index + 1 }}</th>
+                                    <td>{{ value.ho_va_ten }}</td>
+                                    <td>{{ value.email }}</td>
+                                    <td class="text-center">{{ value.so_dien_thoai }}</td>
                                     <td class="text-center">
-                                        <button class="btn btn-success  w-100">Hoạt Động</button>
+                                        <button v-if="value.tinh_trang == 1" class="btn btn-success w-100">Hoạt Động</button>
+                                        <button v-else class="btn btn-danger w-100">Tạm Tắt</button>
                                     </td>
                                     <td class="text-center">
-                                        <button class="btn btn-primary w-100">Đã Kích Hoạt</button>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-primary me-2" data-bs-toggle="modal"
-                                            data-bs-target="#capNhatKhachHangModal">Cập Nhật</button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#xoaKhachHangModal">Xóa</button>
-                                    </td>
-                                </tr>
-                                <tr class="align-middle">
-                                    <th class="text-center">2</th>
-                                    <td>Trần Thị B</td>
-                                    <td>tranthib@gmail.com</td>
-                                    <td class="text-center">0912345678</td>
-                                    <td class="text-center">
-                                        <button class="btn btn-danger w-100">Tạm Tắt</button>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-secondary w-100">Chưa Kích Hoạt</button>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-primary me-1" data-bs-toggle="modal"
-                                            data-bs-target="#capNhatKhachHangModal">Cập Nhật</button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#xoaKhachHangModal">Xóa</button>
-                                    </td>
-                                </tr>
-                                <tr class="align-middle">
-                                    <th class="text-center">2</th>
-                                    <td>Trần Thị B</td>
-                                    <td>tranthib@gmail.com</td>
-                                    <td class="text-center">0912345678</td>
-                                    <td class="text-center">
-                                        <button class="btn btn-warning w-100">Tạm Dừng</button>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-secondary w-100">Chưa Kích Hoạt</button>
+                                        <button v-if="value.is_kich_hoat == 1" class="btn btn-primary w-100">Đã Kích Hoạt</button>
+                                        <button v-else class="btn btn-secondary w-100">Chưa Kích Hoạt</button>
                                     </td>
                                     <td class="text-center">
                                         <button class="btn btn-primary me-2" data-bs-toggle="modal"
-                                            data-bs-target="#capNhatKhachHangModal">Cập Nhật</button>
+                                            data-bs-target="#capNhatKhachHangModal" @click="edit_nhan_vien = Object.assign({}, value); index_edit = index">Cập Nhật</button>
                                         <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#xoaKhachHangModal">Xóa</button>
-                                    </td>
-                                </tr>
-                                <tr class="align-middle">
-                                    <th class="text-center">3</th>
-                                    <td>Lê Văn C</td>
-                                    <td>levanc@gmail.com</td>
-                                    <td class="text-center">0923456789</td>
-                                    <td class="text-center">
-                                        <button class="btn btn-success w-100">Hoạt Động</button>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-primary w-100">Đã Kích Hoạt</button>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-primary me-2" data-bs-toggle="modal"
-                                            data-bs-target="#capNhatKhachHangModal">Cập Nhật</button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#xoaKhachHangModal">Xóa</button>
-                                    </td>
-                                </tr>
-                                <tr class="align-middle">
-                                    <th class="text-center">4</th>
-                                    <td>Phạm Thị D</td>
-                                    <td>phamthid@gmail.com</td>
-                                    <td class="text-center">0934567890</td>
-                                    <td class="text-center">
-                                        <button class="btn btn-success w-100">Hoạt Động</button>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-primary w-100">Đã Kích Hoạt</button>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-primary me-2" data-bs-toggle="modal"
-                                            data-bs-target="#capNhatKhachHangModal">Cập Nhật</button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#xoaKhachHangModal">Xóa</button>
-                                    </td>
-                                </tr>
-                                <tr class="align-middle">
-                                    <th class="text-center">5</th>
-                                    <td>Hoàng Văn E</td>
-                                    <td>hoangvane@gmail.com</td>
-                                    <td class="text-center">0945678901</td>
-                                    <td class="text-center">
-                                        <button class="btn btn-warning w-100">Tạm Dừng</button>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-secondary w-100">Chưa Kích Hoạt</button>
-                                    </td>
-                                    <td class="text-center">
-                                        <button class="btn btn-primary me-2" data-bs-toggle="modal"
-                                            data-bs-target="#capNhatKhachHangModal">Cập Nhật</button>
-                                        <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#xoaKhachHangModal">Xóa</button>
+                                            data-bs-target="#xoaKhachHangModal" @click="index_delete = index; delete_nhan_vien = value">Xóa</button>
                                     </td>
                                 </tr>
                             </tbody>
@@ -161,26 +71,26 @@
                     <div class="modal-body">
                         <div class="mb-2">
                             <label>Họ Và Tên</label>
-                            <input type="text" class="form-control mt-2" placeholder="Nhập họ và tên">
+                            <input v-model="create_nhan_vien.ho_va_ten" type="text" class="form-control mt-2" placeholder="Nhập họ và tên">
                         </div>
                         <div class="mb-2">
                             <label>Email</label>
-                            <input type="email" class="form-control mt-2" placeholder="Nhập email">
+                            <input v-model="create_nhan_vien.email" type="email" class="form-control mt-2" placeholder="Nhập email">
                         </div>
                         <div class="mb-2">
                             <label>Số Điện Thoại</label>
-                            <input type="text" class="form-control mt-2" placeholder="Nhập số điện thoại">
+                            <input v-model="create_nhan_vien.so_dien_thoai" type="text" class="form-control mt-2" placeholder="Nhập số điện thoại">
                         </div>
                         <div class="mb-2">
                             <label>Trạng Thái</label>
-                            <select class="form-control mt-2">
+                            <select v-model="create_nhan_vien.tinh_trang" class="form-control mt-2">
                                 <option value="1">Hoạt Động</option>
                                 <option value="0">Tạm Tắt</option>
                             </select>
                         </div>
                         <div class="mb-2">
                             <label>Kích Hoạt</label>
-                            <select class="form-control mt-2">
+                            <select v-model="create_nhan_vien.is_kich_hoat" class="form-control mt-2">
                                 <option value="1">Đã Kích Hoạt</option>
                                 <option value="0">Chưa Kích Hoạt</option>
                             </select>
@@ -188,7 +98,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Thêm Mới</button>
+                        <button @click="themKhachHangTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">Thêm Mới</button>
                     </div>
                 </div>
             </div>
@@ -204,34 +114,34 @@
                     <div class="modal-body">
                         <div class="mb-2">
                             <label>Họ Và Tên</label>
-                            <input type="text" class="form-control mt-2" value="Nguyễn Văn A">
+                            <input v-model="edit_nhan_vien.ho_va_ten" type="text" class="form-control mt-2">
                         </div>
                         <div class="mb-2">
                             <label>Email</label>
-                            <input type="email" class="form-control mt-2" value="nguyenvana@gmail.com">
+                            <input v-model="edit_nhan_vien.email" type="email" class="form-control mt-2">
                         </div>
                         <div class="mb-2">
                             <label>Số Điện Thoại</label>
-                            <input type="text" class="form-control mt-2" value="0901234567">
+                            <input v-model="edit_nhan_vien.so_dien_thoai" type="text" class="form-control mt-2">
                         </div>
                         <div class="mb-2">
                             <label>Trạng Thái</label>
-                            <select class="form-control mt-2">
-                                <option selected>Hoạt Động</option>
-                                <option>Tạm Tắt</option>
+                            <select v-model="edit_nhan_vien.tinh_trang" class="form-control mt-2">
+                                <option value="1">Hoạt Động</option>
+                                <option value="0">Tạm Tắt</option>
                             </select>
                         </div>
                         <div class="mb-2">
                             <label>Kích Hoạt</label>
-                            <select class="form-control mt-2">
-                                <option selected>Đã Kích Hoạt</option>
-                                <option>Chưa Kích Hoạt</option>
+                            <select v-model="edit_nhan_vien.is_kich_hoat" class="form-control mt-2">
+                                <option value="1">Đã Kích Hoạt</option>
+                                <option value="0">Chưa Kích Hoạt</option>
                             </select>
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
+                        <button @click="capNhatKhachHangTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
                     </div>
                 </div>
             </div>
@@ -246,15 +156,77 @@
                     </div>
                     <div class="modal-body">
                         <div class="alert alert-danger mb-0">
-                            Bạn có chắc muốn xóa khách hàng <b>Nguyễn Văn A</b> không?
+                            Bạn có chắc muốn xóa khách hàng <b>{{ delete_nhan_vien.ho_va_ten }}</b> không?
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
+                        <button @click="xoaKhachHangTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </template>
+
+<script>
+import axios from 'axios';
+export default {
+    data() {
+        return {
+            list_Khach_Hang: [],
+            create_nhan_vien: {
+                ho_va_ten: '',
+                email: '',
+                mat_khau: '',
+                so_dien_thoai: '',
+                is_kich_hoat: 1,
+                tinh_trang: 1
+            },
+            edit_nhan_vien: {},
+            delete_nhan_vien: {},
+            index_edit: -1,
+            index_delete: -1
+        }
+    },
+    mounted() {
+        this.loadDataKhachHang();
+    },
+    methods: {
+        loadDataKhachHang() {
+            axios
+                .get('https://bek26.deloydz.io.vn/api/admin/khach-hang/get-data')
+                .then((res) => {
+                    this.list_Khach_Hang = res.data.data;
+                })
+        },
+        themKhachHangTinh() {
+            const kh_moi = { ...this.create_nhan_vien };
+            this.list_Khach_Hang.push(kh_moi);
+            alert("Đã thêm khách hàng mới!");
+            this.create_nhan_vien = {
+                ho_va_ten: '',
+                email: '',
+                mat_khau: '',
+                so_dien_thoai: '',
+                is_kich_hoat: 1,
+                tinh_trang: 1
+            };
+        },
+        capNhatKhachHangTinh() {
+            if (this.index_edit !== -1) {
+                this.list_Khach_Hang[this.index_edit] = { ...this.edit_nhan_vien };
+                alert("Đã cập nhật khách hàng thành công!");
+                this.index_edit = -1;
+            }
+        },
+        xoaKhachHangTinh() {
+            if (this.index_delete !== -1) {
+                this.list_Khach_Hang.splice(this.index_delete, 1);
+                alert("Đã xóa khách hàng thành công!");
+                this.index_delete = -1;
+            }
+        }
+    },
+}
+</script>

@@ -9,34 +9,34 @@
                     <div class="card-body">
                         <div class="mb-2">
                             <label>Tên Nhà Cung Cấp</label>
-                            <input type="text" class="form-control mt-2" placeholder="Nhập tên nhà cung cấp">
+                            <input v-model="create_nha_cung_cap.ten_nha_cung_cap" type="text" class="form-control mt-2" placeholder="Nhập tên nhà cung cấp">
                         </div>
                         <div class="mb-2">
                             <label>Email</label>
-                            <input type="email" class="form-control mt-2" placeholder="Nhập email">
+                            <input v-model="create_nha_cung_cap.email" type="email" class="form-control mt-2" placeholder="Nhập email">
                         </div>
                         <div class="mb-2">
                             <label>Người Liên Hệ</label>
-                            <input type="text" class="form-control mt-2" placeholder="Nhập tên người liên hệ">
+                            <input v-model="create_nha_cung_cap.nguoi_lien_he" type="text" class="form-control mt-2" placeholder="Nhập tên người liên hệ">
                         </div>
                         <div class="mb-2">
                             <label>Số Điện Thoại</label>
-                            <input type="tel" class="form-control mt-2" placeholder="Nhập số điện thoại">
+                            <input v-model="create_nha_cung_cap.so_dien_thoai" type="tel" class="form-control mt-2" placeholder="Nhập số điện thoại">
                         </div>
                         <div class="mb-2">
                             <label>Địa Chỉ</label>
-                            <textarea class="form-control mt-2" rows="2" placeholder="Nhập địa chỉ"></textarea>
+                            <textarea v-model="create_nha_cung_cap.dia_chi" class="form-control mt-2" rows="2" placeholder="Nhập địa chỉ"></textarea>
                         </div>
                         <div class="">
                             <label>Tình Trạng</label>
-                            <select class="form-control mt-2">
-                                <option value="1" selected>Hoạt Động</option>
+                            <select v-model="create_nha_cung_cap.tinh_trang" class="form-control mt-2">
+                                <option value="1">Hoạt Động</option>
                                 <option value="0">Tạm Tắt</option>
                             </select>
                         </div>
                     </div>
                     <div class="card-footer text-end">
-                        <button class="btn btn-primary">Thêm Mới</button>
+                        <button @click="themTinh()" class="btn btn-primary">Thêm Mới</button>
                     </div>
                 </div>
             </div>
@@ -73,14 +73,13 @@
                                             <button v-else class="btn btn-secondary w-100 btn-sm">Tạm Tắt</button>
                                         </td>
                                         <td class="align-middle d-flex justify-content-center gap-2">
-                                            <button class="btn btn-primary" data-bs-toggle="modal"
+                                            <button @click="edit_nha_cung_cap = Object.assign({}, value); index_edit = index" class="btn btn-primary" data-bs-toggle="modal"
                                                 data-bs-target="#updateModal">Cập nhật</button>
-                                            <button class="btn btn-danger" data-bs-toggle="modal"
+                                            <button @click="index_delete = index" class="btn btn-danger" data-bs-toggle="modal"
                                                 data-bs-target="#deleteModal">Xóa</button>
                                         </td>
                                     </tr>
                                 </template>
-
                             </tbody>
                         </table>
                     </div>
@@ -88,7 +87,6 @@
             </div>
         </div>
     </div>
-    <!-- Modal Update -->
     <div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -99,41 +97,40 @@
                 <div class="modal-body">
                     <div class="mb-2">
                         <label>Tên Nhà Cung Cấp</label>
-                        <input type="text" class="form-control mt-2" placeholder="Nhập tên nhà cung cấp">
+                        <input v-model="edit_nha_cung_cap.ten_nha_cung_cap" type="text" class="form-control mt-2" placeholder="Nhập tên nhà cung cấp">
                     </div>
                     <div class="mb-2">
                         <label>Email</label>
-                        <input type="email" class="form-control mt-2" placeholder="Nhập email">
+                        <input v-model="edit_nha_cung_cap.email" type="email" class="form-control mt-2" placeholder="Nhập email">
                     </div>
                     <div class="mb-2">
                         <label>Người Liên Hệ</label>
-                        <input type="text" class="form-control mt-2" placeholder="Nhập tên người liên hệ">
+                        <input v-model="edit_nha_cung_cap.nguoi_lien_he" type="text" class="form-control mt-2" placeholder="Nhập tên người liên hệ">
                     </div>
                     <div class="mb-2">
                         <label>Số Điện Thoại</label>
-                        <input type="tel" class="form-control mt-2" placeholder="Nhập số điện thoại">
+                        <input v-model="edit_nha_cung_cap.so_dien_thoai" type="tel" class="form-control mt-2" placeholder="Nhập số điện thoại">
                     </div>
                     <div class="mb-2">
                         <label>Địa Chỉ</label>
-                        <textarea class="form-control mt-2" rows="2" placeholder="Nhập địa chỉ"></textarea>
+                        <textarea v-model="edit_nha_cung_cap.dia_chi" class="form-control mt-2" rows="2" placeholder="Nhập địa chỉ"></textarea>
                     </div>
                     <div class="">
                         <label>Tình Trạng</label>
-                        <select class="form-control mt-2">
-                            <option value="1" selected>Hoạt Động</option>
+                        <select v-model="edit_nha_cung_cap.tinh_trang" class="form-control mt-2">
+                            <option value="1">Hoạt Động</option>
                             <option value="0">Tạm Tắt</option>
                         </select>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-primary">Lưu thay đổi</button>
+                    <button @click="suaTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal Delete -->
     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -148,7 +145,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-danger">Xác nhận xóa</button>
+                    <button @click="xoaTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
                 </div>
             </div>
         </div>
@@ -160,6 +157,10 @@ export default {
     data() {
         return {
             list_nha_cung_cap: [],
+            create_nha_cung_cap: { tinh_trang: 1 },
+            edit_nha_cung_cap: {},
+            index_edit: -1,
+            index_delete: -1
         }
     },
     mounted() {
@@ -168,12 +169,31 @@ export default {
     methods: {
         loadNhaCungCap() {
             axios
-                .get('http://127.0.0.1:8000/api/admin/nha-cung-cap/get-data')
+                .get('https://bek26.deloydz.io.vn/api/admin/nha-cung-cap/get-data')
                 .then((res) => {
                     this.list_nha_cung_cap = res.data.data;
                 })
         },
+        themTinh() {
+            this.list_nha_cung_cap.push({ ...this.create_nha_cung_cap });
+            this.create_nha_cung_cap = { tinh_trang: 1 };
+            alert("Đã thêm mới thành công (tĩnh)!");
+        },
 
+        suaTinh() {
+            if (this.index_edit !== -1) {
+                this.list_nha_cung_cap[this.index_edit] = { ...this.edit_nha_cung_cap };
+                alert("Đã cập nhật thành công (tĩnh)!");
+                this.index_edit = -1;
+            }
+        },
+         xoaTinh() {
+            if (this.index_delete !== -1) {
+                this.list_nha_cung_cap.splice(this.index_delete, 1);
+                alert("Đã xóa thành công (tĩnh)!");
+                this.index_delete = -1;
+            }
+        }
     },
 }
 </script>
