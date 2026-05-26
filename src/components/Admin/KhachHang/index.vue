@@ -41,17 +41,17 @@
                                     <td class="text-center">{{ value.so_dien_thoai }}</td>
                                     <td class="text-center">
                                         <button v-if="value.tinh_trang == 1" class="btn btn-success w-100">Hoạt Động</button>
-                                        <button v-else class="btn btn-danger w-100">Tạm Tắt</button>
+                                        <button v-else class="btn btn-secondary w-100">Tạm Tắt</button>
                                     </td>
                                     <td class="text-center">
-                                        <button v-if="value.is_kich_hoat == 1" class="btn btn-primary w-100">Đã Kích Hoạt</button>
-                                        <button v-else class="btn btn-secondary w-100">Chưa Kích Hoạt</button>
+                                        <button v-if="value.is_active == 1" class="btn btn-info w-100">Đã Kích Hoạt</button>
+                                        <button v-else class="btn btn-warning w-100">Chưa Kích Hoạt</button>
                                     </td>
                                     <td class="text-center">
-                                        <button class="btn btn-primary me-2" data-bs-toggle="modal"
-                                            data-bs-target="#capNhatKhachHangModal" @click="edit_nhan_vien = Object.assign({}, value); index_edit = index">Cập Nhật</button>
+                                        <button class="btn btn-info me-2" data-bs-toggle="modal"
+                                            data-bs-target="#capNhatKhachHangModal" v-on:click="Object.assign(edit_nhan_vien,value)"><i class="fa-solid fa-pen"></i>Cập Nhật</button>
                                         <button class="btn btn-danger" data-bs-toggle="modal"
-                                            data-bs-target="#xoaKhachHangModal" @click="index_delete = index; delete_nhan_vien = value">Xóa</button>
+                                            data-bs-target="#xoaKhachHangModal" v-on:click="Object.assign(delete_nhan_vien,value)"><i class="fa-solid fa-trash"></i>Xóa</button>
                                     </td>
                                 </tr>
                             </tbody>
@@ -180,7 +180,7 @@ export default {
                 email: '',
                 mat_khau: '',
                 so_dien_thoai: '',
-                is_kich_hoat: 1,
+                is_active: 1,
                 tinh_trang: 1
             },
             edit_nhan_vien: {},
