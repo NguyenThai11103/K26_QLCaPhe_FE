@@ -12,19 +12,19 @@
                     <div class="card-body">
                         <div class="mb-2">
                             <label>ID Nhân Viên</label>
-                            <input v-model="create_phieu.id_nhan_vien" type="number" class="form-control mt-2">
+                            <input  type="number" class="form-control mt-2">
                         </div>
                         <div class="mb-2">
                             <label>Tổng Tiền</label>
-                            <input v-model="create_phieu.tong_tien" type="number" class="form-control mt-2">
+                            <input  type="number" class="form-control mt-2">
                         </div>
                         <div class="mb-2">
                             <label>Ghi Chú</label>
-                            <textarea v-model="create_phieu.ghi_chu" rows="3" class="form-control mt-2"></textarea>
+                            <textarea  rows="3" class="form-control mt-2"></textarea>
                         </div>
                     </div>
                     <div class="card-footer text-end">
-                        <button @click="themPhieuTinh()" class="btn btn-primary">
+                        <button  class="btn btn-primary">
                             Tạo Phiếu
                         </button>
                     </div>
@@ -69,12 +69,12 @@
                                             {{ value.ngay_tao }}
                                         </td>
                                         <td class="align-middle d-flex justify-content-center gap-2">
-                                            <button @click="edit_phieu = Object.assign({}, value); index_edit = index"
+                                            <button 
                                                 class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                                 data-bs-target="#updateModal">
                                                 Cập nhật
                                             </button>
-                                            <button @click="index_delete = index" class="btn btn-danger btn-sm"
+                                            <button  class="btn btn-danger btn-sm"
                                                 data-bs-toggle="modal" data-bs-target="#deleteModal">
                                                 Xóa
                                             </button>
@@ -101,19 +101,19 @@
                 <div class="modal-body">
                     <div class="mb-2">
                         <label>ID Nhân Viên</label>
-                        <input v-model="edit_phieu.id_nhan_vien" type="number" class="form-control mt-2">
+                        <input  type="number" class="form-control mt-2">
                     </div>
                     <div class="mb-2">
                         <label>Tổng Tiền</label>
-                        <input v-model="edit_phieu.tong_tien" type="number" class="form-control mt-2">
+                        <input  type="number" class="form-control mt-2">
                     </div>
                     <div class="mb-2">
                         <label>Ghi Chú</label>
-                        <textarea v-model="edit_phieu.ghi_chu" rows="3" class="form-control mt-2"></textarea>
+                        <textarea  rows="3" class="form-control mt-2"></textarea>
                     </div>
                     <div class="mb-2">
                         <label>Tình Trạng</label>
-                        <select v-model="edit_phieu.tinh_trang" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="1">Hoạt Động</option>
                             <option value="0">Tạm Tắt</option>
                         </select>
@@ -123,7 +123,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         Đóng
                     </button>
-                    <button @click="capNhatPhieuTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                    <button  type="button" class="btn btn-primary" data-bs-dismiss="modal">
                         Lưu thay đổi
                     </button>
                 </div>
@@ -149,7 +149,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         Đóng
                     </button>
-                    <button @click="xoaPhieuTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                    <button  type="button" class="btn btn-danger" data-bs-dismiss="modal">
                         Xác nhận xóa
                     </button>
                 </div>
@@ -164,15 +164,7 @@ export default {
 
     data() {
         return {
-            list_phieu_nhap: [],
-            create_phieu: {
-                id_nhan_vien: '',
-                tong_tien: 0,
-                ghi_chu: ''
-            },
-            edit_phieu: {},
-            index_edit: -1,
-            index_delete: -1
+            list_phieu_nhap: []
         }
     },
     mounted() {
@@ -185,54 +177,6 @@ export default {
                 .then((res) => {
                     this.list_phieu_nhap = res.data.data || [];
                 });
-        },
-        themPhieuTinh() {
-            const data = {
-                ...this.create_phieu,
-                ho_va_ten: 'Nhân viên ' + (this.create_phieu.id_nhan_vien || ''),
-                ngay_tao: new Date().toISOString().slice(0, 10),
-
-                tinh_trang: 1
-            };
-
-            this.list_phieu_nhap.push(data);
-
-            alert("Đã tạo phiếu nhập kho mới!");
-
-            this.create_phieu = {
-                id_nhan_vien: '',
-                tong_tien: 0,
-                ghi_chu: ''
-            };
-
-        },
-
-        capNhatPhieuTinh() {
-
-            if (this.index_edit !== -1) {
-
-                this.list_phieu_nhap[this.index_edit] = {
-                    ...this.edit_phieu
-                };
-
-                alert("Đã cập nhật thành công!");
-
-                this.index_edit = -1;
-            }
-
-        },
-
-        xoaPhieuTinh() {
-
-            if (this.index_delete !== -1) {
-
-                this.list_phieu_nhap.splice(this.index_delete, 1);
-
-                alert("Đã xóa phiếu nhập kho thành công!");
-
-                this.index_delete = -1;
-            }
-
         }
 
     }

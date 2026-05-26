@@ -9,7 +9,7 @@
           <div class="card-body">
             <div class="mb-3">
               <label class="form-label">Khu vực bàn</label>
-              <select v-model="create_ban.id_khu_vuc" class="form-select">
+              <select  class="form-select">
                 <option value="0">Chọn khu vực</option>
                 <option value="1">Khu vực tầng 1</option>
                 <option value="2">Khu vực sân vườn</option>
@@ -18,19 +18,19 @@
 
             <div class="mb-3">
               <label class="form-label">Tên bàn</label>
-              <input v-model="create_ban.ten_ban" type="text" class="form-control" placeholder="Nhập tên bàn">
+              <input  type="text" class="form-control" placeholder="Nhập tên bàn">
             </div>
 
             <div class="mb-3">
               <label class="form-label">Tình trạng</label>
-              <select v-model="create_ban.tinh_trang" class="form-select">
+              <select  class="form-select">
                 <option value="1">Đang trống</option>
                 <option value="2">Đang sử dụng</option>
                 <option value="0">Bảo trì</option>
               </select>
             </div>
             <div class="card-footer text-end">
-              <button @click="themBanTinh()" class="btn btn-primary">Thêm bàn</button>
+              <button  class="btn btn-primary">Thêm bàn</button>
             </div>
 
           </div>
@@ -70,8 +70,8 @@
                       <button v-else class="btn btn-secondary w-100 btn-sm">Bảo trì</button>
                     </td>
                     <td>
-                      <button @click="edit_ban = Object.assign({}, value); index_edit = index" class="btn btn-outline-warning btn-sm me-2" data-bs-toggle="modal" data-bs-target="#editTableModal"><i class="fa-solid fa-pen"></i></button>
-                      <button @click="index_delete = index; delete_ban = value" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteTableModal"><i class="fa-solid fa-trash"></i></button>
+                      <button  class="btn btn-outline-warning btn-sm me-2" data-bs-toggle="modal" data-bs-target="#editTableModal"><i class="fa-solid fa-pen"></i></button>
+                      <button  class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteTableModal"><i class="fa-solid fa-trash"></i></button>
                     </td>
                   </tr>
                 </tbody>
@@ -92,18 +92,18 @@
           <div class="modal-body">
             <div class="mb-3">
               <label class="form-label">Tên bàn</label>
-              <input v-model="edit_ban.ten_ban" type="text" class="form-control">
+              <input  type="text" class="form-control">
             </div>
             <div class="mb-3">
               <label class="form-label">Khu vực</label>
-              <select v-model="edit_ban.ten_khu_vuc" class="form-select">
+              <select  class="form-select">
                 <option value="Khu vực tầng 1">Khu vực tầng 1</option>
                 <option value="Khu vực sân vườn">Khu vực sân vườn</option>
               </select>
             </div>
             <div class="mb-3">
               <label class="form-label">Tình trạng</label>
-              <select v-model="edit_ban.tinh_trang" class="form-select">
+              <select  class="form-select">
                 <option value="1">Trống</option>
                 <option value="2">Sử dụng</option>
                 <option value="0">Bảo trì</option>
@@ -112,7 +112,7 @@
           </div>
           <div class="modal-footer">
             <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-            <button @click="suaBanTinh()" class="btn btn-warning" data-bs-dismiss="modal">Lưu thay đổi</button>
+            <button  class="btn btn-warning" data-bs-dismiss="modal">Lưu thay đổi</button>
           </div>
         </div>
       </div>
@@ -126,11 +126,11 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
           <div class="modal-body text-center py-3">
-            <h5>Bạn có muốn xoá <span class="text-danger fw-bold">"{{ delete_ban.ten_ban }}"</span> không?</h5>
+            <h5>Bạn có muốn xoá bàn không?</h5>
           </div>
           <div class="modal-footer justify-content-center">
             <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-            <button @click="xoaBanTinh()" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
+            <button  class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
           </div>
         </div>
       </div>
@@ -143,17 +143,7 @@ import axios from 'axios';
 export default {
   data() {
     return {
-      list_ban: [],
-      create_ban: {
-        ten_ban: '',
-        id_khu_vuc: 0,
-        tinh_trang: 1,
-        ten_khu_vuc: 'Khu vực tầng 1'
-      },
-      edit_ban: {},
-      delete_ban: {},
-      index_edit: -1,
-      index_delete: -1
+      list_ban: []
     }
   },
   mounted() {
@@ -167,25 +157,6 @@ export default {
           this.list_ban = res.data.data;
         })
     },
-    themBanTinh() {
-      this.list_ban.push({ ...this.create_ban });
-      alert("Thêm bàn thành công!");
-      this.create_ban = { ten_ban: '', id_khu_vuc: 0, tinh_trang: 1, ten_khu_vuc: 'Khu vực tầng 1' };
-    },
-    suaBanTinh() {
-      if (this.index_edit !== -1) {
-        this.list_ban[this.index_edit] = { ...this.edit_ban };
-        alert("Cập nhật bàn thành công!");
-        this.index_edit = -1;
-      }
-    },
-    xoaBanTinh() {
-      if (this.index_delete !== -1) {
-        this.list_ban.splice(this.index_delete, 1);
-        alert("Xóa bàn thành công!");
-        this.index_delete = -1;
-      }
-    }
   },
 }
 </script>

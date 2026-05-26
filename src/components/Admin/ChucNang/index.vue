@@ -18,7 +18,7 @@
                         <div class="mb-2">
                             <label>Tên Chức Năng</label>
 
-                            <input v-model="create_chuc_nang.ten_chuc_nang" type="text" class="form-control mt-2"
+                            <input  type="text" class="form-control mt-2"
                                 placeholder="Nhập tên chức năng">
                         </div>
 
@@ -26,7 +26,7 @@
 
                     <div class="card-footer text-end">
 
-                        <button @click="themChucNangTinh()" class="btn btn-primary">
+                        <button  class="btn btn-primary">
                             Thêm Chức Năng
                         </button>
 
@@ -84,13 +84,13 @@
                                         <td class="align-middle d-flex justify-content-center gap-2">
 
                                             <button
-                                                @click="edit_chuc_nang = Object.assign({}, value); index_edit = index"
+                                                
                                                 class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                                 data-bs-target="#updateModal">
                                                 Cập nhật
                                             </button>
 
-                                            <button @click="index_delete = index" class="btn btn-danger btn-sm"
+                                            <button  class="btn btn-danger btn-sm"
                                                 data-bs-toggle="modal" data-bs-target="#deleteModal">
                                                 Xóa
                                             </button>
@@ -135,7 +135,7 @@
                     <div class="mb-2">
                         <label>Tên Chức Năng</label>
 
-                        <input v-model="edit_chuc_nang.ten_chuc_nang" type="text" class="form-control mt-2">
+                        <input  type="text" class="form-control mt-2">
                     </div>
 
                 </div>
@@ -146,7 +146,7 @@
                         Đóng
                     </button>
 
-                    <button @click="capNhatChucNangTinh()" type="button" class="btn btn-primary"
+                    <button  type="button" class="btn btn-primary"
                         data-bs-dismiss="modal">
                         Lưu thay đổi
                     </button>
@@ -208,17 +208,7 @@ export default {
     data() {
         return {
 
-            list_chuc_nang: [],
-
-            create_chuc_nang: {
-                ten_chuc_nang: ''
-            },
-
-            edit_chuc_nang: {},
-
-            index_edit: -1,
-
-            index_delete: -1
+            list_chuc_nang: []
         }
     },
 
@@ -240,49 +230,6 @@ export default {
 
         },
 
-        themChucNangTinh() {
-
-            const data = {
-                ...this.create_chuc_nang
-            };
-
-            this.list_chuc_nang.push(data);
-
-            alert("Đã thêm chức năng mới!");
-
-            this.create_chuc_nang = {
-                ten_chuc_nang: ''
-            };
-
-        },
-
-        capNhatChucNangTinh() {
-
-            if (this.index_edit !== -1) {
-
-                this.list_chuc_nang[this.index_edit] = {
-                    ...this.edit_chuc_nang
-                };
-
-                alert("Đã cập nhật thành công!");
-
-                this.index_edit = -1;
-            }
-
-        },
-
-        xoaChucNangTinh() {
-
-            if (this.index_delete !== -1) {
-
-                this.list_chuc_nang.splice(this.index_delete, 1);
-
-                alert("Đã xóa chức năng thành công!");
-
-                this.index_delete = -1;
-            }
-
-        }
 
     }
 

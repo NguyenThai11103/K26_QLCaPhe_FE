@@ -17,35 +17,35 @@
                         <div class="mb-2">
                             <label>Tên Nguyên Liệu</label>
 
-                            <input v-model="create_nguyen_lieu.ten_nguyen_lieu" type="text" class="form-control mt-2"
+                            <input  type="text" class="form-control mt-2"
                                 placeholder="Nhập tên nguyên liệu">
                         </div>
 
                         <div class="mb-2">
                             <label>Đơn Vị Tính</label>
 
-                            <input v-model="create_nguyen_lieu.don_vi_tinh" type="text" class="form-control mt-2"
+                            <input  type="text" class="form-control mt-2"
                                 placeholder="Nhập đơn vị tính">
                         </div>
 
                         <div class="mb-2">
                             <label>Số Lượng Tồn</label>
 
-                            <input v-model="create_nguyen_lieu.so_luong_ton" type="number" class="form-control mt-2"
+                            <input  type="number" class="form-control mt-2"
                                 placeholder="Nhập số lượng tồn">
                         </div>
 
                         <div class="mb-2">
                             <label>Giá Nhập</label>
 
-                            <input v-model="create_nguyen_lieu.gia_nhap" type="number" class="form-control mt-2"
+                            <input  type="number" class="form-control mt-2"
                                 placeholder="Nhập giá nhập">
                         </div>
 
                         <div>
                             <label>Tình Trạng</label>
 
-                            <select v-model="create_nguyen_lieu.tinh_trang" class="form-control mt-2">
+                            <select  class="form-control mt-2">
                                 <option value="1">Hoạt Động</option>
                                 <option value="0">Tạm Tắt</option>
                             </select>
@@ -54,7 +54,7 @@
                     </div>
 
                     <div class="card-footer text-end">
-                        <button @click="themNguyenLieuTinh()" class="btn btn-primary">
+                        <button  class="btn btn-primary">
                             Thêm Nguyên Liệu
                         </button>
                     </div>
@@ -130,13 +130,13 @@
                                         <td class="align-middle d-flex justify-content-center gap-2">
 
                                             <button
-                                                @click="edit_nguyen_lieu = Object.assign({}, value); index_edit = index"
+                                                
                                                 class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                                 data-bs-target="#updateModal">
                                                 Cập nhật
                                             </button>
 
-                                            <button @click="index_delete = index" class="btn btn-danger btn-sm"
+                                            <button  class="btn btn-danger btn-sm"
                                                 data-bs-toggle="modal" data-bs-target="#deleteModal">
                                                 Xóa
                                             </button>
@@ -178,31 +178,31 @@
                     <div class="mb-2">
                         <label>Tên Nguyên Liệu</label>
 
-                        <input v-model="edit_nguyen_lieu.ten_nguyen_lieu" type="text" class="form-control mt-2">
+                        <input  type="text" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>Đơn Vị Tính</label>
 
-                        <input v-model="edit_nguyen_lieu.don_vi_tinh" type="text" class="form-control mt-2">
+                        <input  type="text" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>Số Lượng Tồn</label>
 
-                        <input v-model="edit_nguyen_lieu.so_luong_ton" type="number" class="form-control mt-2">
+                        <input  type="number" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>Giá Nhập</label>
 
-                        <input v-model="edit_nguyen_lieu.gia_nhap" type="number" class="form-control mt-2">
+                        <input  type="number" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>Tình Trạng</label>
 
-                        <select v-model="edit_nguyen_lieu.tinh_trang" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="1">Hoạt Động</option>
                             <option value="0">Tạm Tắt</option>
                         </select>
@@ -216,7 +216,7 @@
                         Đóng
                     </button>
 
-                    <button @click="capNhatNguyenLieuTinh()" type="button" class="btn btn-primary"
+                    <button  type="button" class="btn btn-primary"
                         data-bs-dismiss="modal">
                         Lưu thay đổi
                     </button>
@@ -254,7 +254,7 @@
                         Đóng
                     </button>
 
-                    <button @click="xoaNguyenLieuTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                    <button  type="button" class="btn btn-danger" data-bs-dismiss="modal">
                         Xác nhận xóa
                     </button>
 
@@ -273,21 +273,7 @@ export default {
     data() {
         return {
 
-            list_nguyen_lieu: [],
-
-            create_nguyen_lieu: {
-                ten_nguyen_lieu: '',
-                don_vi_tinh: '',
-                so_luong_ton: 0,
-                gia_nhap: 0,
-                tinh_trang: 1
-            },
-
-            edit_nguyen_lieu: {},
-
-            index_edit: -1,
-
-            index_delete: -1
+            list_nguyen_lieu: []
         }
     },
 
@@ -309,52 +295,6 @@ export default {
 
         },
 
-        themNguyenLieuTinh() {
-
-            const data = {
-                ...this.create_nguyen_lieu
-            };
-
-            this.list_nguyen_lieu.push(data);
-
-            alert("Đã thêm nguyên liệu mới!");
-
-            this.create_nguyen_lieu = {
-                ten_nguyen_lieu: '',
-                don_vi_tinh: '',
-                so_luong_ton: 0,
-                gia_nhap: 0,
-                tinh_trang: 1
-            };
-        },
-
-        capNhatNguyenLieuTinh() {
-
-            if (this.index_edit !== -1) {
-
-                this.list_nguyen_lieu[this.index_edit] = {
-                    ...this.edit_nguyen_lieu
-                };
-
-                alert("Đã cập nhật thành công!");
-
-                this.index_edit = -1;
-            }
-
-        },
-
-        xoaNguyenLieuTinh() {
-
-            if (this.index_delete !== -1) {
-
-                this.list_nguyen_lieu.splice(this.index_delete, 1);
-
-                alert("Đã xóa nguyên liệu thành công!");
-
-                this.index_delete = -1;
-            }
-
-        }
 
     }
 

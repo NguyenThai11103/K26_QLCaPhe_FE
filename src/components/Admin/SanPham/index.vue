@@ -43,9 +43,9 @@
                                             <button v-else class="btn btn-secondary w-100 btn-sm">Tạm Tắt</button>
                                         </td>
                                         <td class="text-nowrap">
-                                            <button @click="edit_san_pham = Object.assign({}, value); index_edit = index" class="btn btn-primary me-2 " data-bs-toggle="modal"
+                                            <button  class="btn btn-primary me-2 " data-bs-toggle="modal"
                                                 data-bs-target="#updateModal">Cập nhật</button>
-                                            <button @click="index_delete = index" class="btn btn-danger " data-bs-toggle="modal"
+                                            <button  class="btn btn-danger " data-bs-toggle="modal"
                                                 data-bs-target="#deleteModal">Xóa</button>
                                         </td>
                                     </tr>
@@ -67,11 +67,11 @@
                 <div class="modal-body">
                     <div class="mb-2">
                         <label>Tên Sản Phẩm</label>
-                        <input v-model="create_san_pham.ten_san_pham" type="text" class="form-control mt-2" placeholder="Nhập tên sản phẩm">
+                        <input  type="text" class="form-control mt-2" placeholder="Nhập tên sản phẩm">
                     </div>
                     <div class="mb-2">
                         <label>Danh Mục</label>
-                        <select v-model="create_san_pham.ten_danh_muc" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="">-- Chọn danh mục --</option>
                             <option value="Đồ Uống">Đồ Uống</option>
                             <option value="Món Ăn">Món Ăn</option>
@@ -79,23 +79,23 @@
                     </div>
                     <div class="mb-2">
                         <label>Giá Bán</label>
-                        <input v-model="create_san_pham.gia_ban" type="number" class="form-control mt-2" placeholder="Nhập giá bán">
+                        <input  type="number" class="form-control mt-2" placeholder="Nhập giá bán">
                     </div>
                     <div class="mb-2">
                         <label>Hình Ảnh (URL)</label>
-                        <input v-model="create_san_pham.hinh_anh" type="text" class="form-control mt-2" placeholder="Nhập đường dẫn hình ảnh">
+                        <input  type="text" class="form-control mt-2" placeholder="Nhập đường dẫn hình ảnh">
                     </div>
                     <div class="mb-2">
                         <label>Kích Thước</label>
-                        <input v-model="create_san_pham.kich_thuoc" type="text" class="form-control mt-2" placeholder="Vừa, Lớn, ...">
+                        <input  type="text" class="form-control mt-2" placeholder="Vừa, Lớn, ...">
                     </div>
                     <div class="mb-2">
                         <label>Mô Tả</label>
-                        <textarea v-model="create_san_pham.mo_ta" class="form-control mt-2" rows="3" placeholder="Nhập mô tả sản phẩm"></textarea>
+                        <textarea  class="form-control mt-2" rows="3" placeholder="Nhập mô tả sản phẩm"></textarea>
                     </div>
                     <div class="mb-2">
                         <label>Tình Trạng</label>
-                        <select v-model="create_san_pham.tinh_trang" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="1">Hoạt Động</option>
                             <option value="0">Tạm Tắt</option>
                         </select>
@@ -103,7 +103,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button @click="themSanPhamTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">Thêm Mới</button>
+                    <button  type="button" class="btn btn-primary" data-bs-dismiss="modal">Thêm Mới</button>
                 </div>
             </div>
         </div>
@@ -118,34 +118,34 @@
                  <div class="modal-body">
                     <div class="mb-2">
                         <label>Tên Sản Phẩm</label>
-                        <input v-model="edit_san_pham.ten_san_pham" type="text" class="form-control mt-2" placeholder="Nhập tên sản phẩm">
+                        <input  type="text" class="form-control mt-2" placeholder="Nhập tên sản phẩm">
                     </div>
                     <div class="mb-2">
                         <label>Danh Mục</label>
-                        <select v-model="edit_san_pham.ten_danh_muc" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="Đồ Uống">Đồ Uống</option>
                             <option value="Món Ăn">Món Ăn</option>
                         </select>
                     </div>
                     <div class="mb-2">
                         <label>Giá Bán</label>
-                        <input v-model="edit_san_pham.gia_ban" type="number" class="form-control mt-2" placeholder="Nhập giá bán">
+                        <input  type="number" class="form-control mt-2" placeholder="Nhập giá bán">
                     </div>
                     <div class="mb-2">
                         <label>Hình Ảnh (URL)</label>
-                        <input v-model="edit_san_pham.hinh_anh" type="text" class="form-control mt-2" placeholder="Nhập đường dẫn hình ảnh">
+                        <input  type="text" class="form-control mt-2" placeholder="Nhập đường dẫn hình ảnh">
                     </div>
                     <div class="mb-2">
                         <label>Kích Thước</label>
-                        <input v-model="edit_san_pham.kich_thuoc" type="text" class="form-control mt-2" placeholder="Vừa, Lớn, ...">
+                        <input  type="text" class="form-control mt-2" placeholder="Vừa, Lớn, ...">
                     </div>
                     <div class="mb-2">
                         <label>Mô Tả</label>
-                        <textarea v-model="edit_san_pham.mo_ta" class="form-control mt-2" rows="3" placeholder="Nhập mô tả sản phẩm"></textarea>
+                        <textarea  class="form-control mt-2" rows="3" placeholder="Nhập mô tả sản phẩm"></textarea>
                     </div>
                     <div class="mb-2">
                         <label>Tình Trạng</label>
-                        <select v-model="edit_san_pham.tinh_trang" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="1">Hoạt Động</option>
                             <option value="0">Tạm Tắt</option>
                         </select>
@@ -153,7 +153,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button @click="suaSanPhamTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
+                    <button  type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
                 </div>
             </div>
         </div>
@@ -173,7 +173,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button @click="xoaSanPhamTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
+                    <button  type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
                 </div>
             </div>
         </div>
@@ -185,14 +185,7 @@ import axios from 'axios';
 export default {
     data() {
         return {
-            list_san_pham: [],
-            create_san_pham: {
-                tinh_trang: 1,
-                ten_danh_muc: ''
-            },
-            edit_san_pham: {},
-            index_edit: -1,
-            index_delete: -1
+            list_san_pham: []
         }
     },
     mounted() {
@@ -205,25 +198,6 @@ export default {
                 .then((res) => {
                     this.list_san_pham = res.data.data;
                 })
-        },
-        themSanPhamTinh() {
-            this.list_san_pham.push({ ...this.create_san_pham });
-            alert("Thêm sản phẩm thành công!");
-            this.create_san_pham = { tinh_trang: 1, ten_danh_muc: '' };
-        },
-        suaSanPhamTinh() {
-            if (this.index_edit !== -1) {
-                this.list_san_pham[this.index_edit] = { ...this.edit_san_pham };
-                alert("Cập nhật sản phẩm thành công!");
-                this.index_edit = -1;
-            }
-        },
-        xoaSanPhamTinh() {
-            if (this.index_delete !== -1) {
-                this.list_san_pham.splice(this.index_delete, 1);
-                alert("Xóa sản phẩm thành công!");
-                this.index_delete = -1;
-            }
         }
     },
 }

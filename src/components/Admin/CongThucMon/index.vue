@@ -9,7 +9,7 @@
                     <div class="card-body">
                         <div class="mb-2">
                             <label>Sản Phẩm</label>
-                            <select v-model="create_cong_thuc.ten_san_pham" class="form-control mt-2">
+                            <select  class="form-control mt-2">
                                 <option value="">-- Chọn sản phẩm --</option>
                                 <option value="Cà Phê Đen">Cà Phê Đen</option>
                                 <option value="Cà Phê Sữa">Cà Phê Sữa</option>
@@ -19,7 +19,7 @@
                         </div>
                         <div class="mb-2">
                             <label>Nguyên Liệu</label>
-                            <select v-model="create_cong_thuc.ten_nguyen_lieu" class="form-control mt-2">
+                            <select  class="form-control mt-2">
                                 <option value="">-- Chọn nguyên liệu --</option>
                                 <option value="Cà Phê Hạt">Cà Phê Hạt</option>
                                 <option value="Sữa Đặc">Sữa Đặc</option>
@@ -29,15 +29,15 @@
                         </div>
                         <div class="mb-2">
                             <label>Số Lượng</label>
-                            <input v-model="create_cong_thuc.so_luong" type="number" class="form-control mt-2" placeholder="Nhập số lượng">
+                            <input  type="number" class="form-control mt-2" placeholder="Nhập số lượng">
                         </div>
                         <div class="mb-2">
                             <label>Đơn Vị</label>
-                            <input v-model="create_cong_thuc.don_vi" type="text" class="form-control mt-2" placeholder="Gram, Kg, ...">
+                            <input  type="text" class="form-control mt-2" placeholder="Gram, Kg, ...">
                         </div>
                     </div>
                     <div class="card-footer text-end">
-                        <button @click="themTinh()" class="btn btn-primary">Thêm Mới</button>
+                        <button  class="btn btn-primary">Thêm Mới</button>
                     </div>
                 </div>
             </div>
@@ -68,9 +68,9 @@
                                     <td class="align-middle">{{ value.so_luong }}</td>
                                     <td class="align-middle">{{ value.don_vi }}</td>
                                     <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button @click="edit_cong_thuc = Object.assign({}, value); index_edit = index" class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                                        <button  class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                             data-bs-target="#updateModal">Cập nhật</button>
-                                        <button @click="index_delete = index" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                                        <button  class="btn btn-danger btn-sm" data-bs-toggle="modal"
                                             data-bs-target="#deleteModal">Xóa</button>
                                     </td>
                                 </tr>
@@ -91,7 +91,7 @@
                 <div class="modal-body">
                     <div class="mb-2">
                             <label>Sản Phẩm</label>
-                            <select v-model="edit_cong_thuc.ten_san_pham" class="form-control mt-2">
+                            <select  class="form-control mt-2">
                                 <option value="">-- Chọn sản phẩm --</option>
                                 <option value="Cà Phê Đen">Cà Phê Đen</option>
                                 <option value="Cà Phê Sữa">Cà Phê Sữa</option>
@@ -101,7 +101,7 @@
                         </div>
                         <div class="mb-2">
                             <label>Nguyên Liệu</label>
-                            <select v-model="edit_cong_thuc.ten_nguyen_lieu" class="form-control mt-2">
+                            <select  class="form-control mt-2">
                                 <option value="">-- Chọn nguyên liệu --</option>
                                 <option value="Cà Phê Hạt">Cà Phê Hạt</option>
                                 <option value="Sữa Đặc">Sữa Đặc</option>
@@ -111,16 +111,16 @@
                         </div>
                         <div class="mb-2">
                             <label>Số Lượng</label>
-                            <input v-model="edit_cong_thuc.so_luong" type="number" class="form-control mt-2" placeholder="Nhập số lượng">
+                            <input  type="number" class="form-control mt-2" placeholder="Nhập số lượng">
                         </div>
                         <div class="mb-2">
                             <label>Đơn Vị</label>
-                            <input v-model="edit_cong_thuc.don_vi" type="text" class="form-control mt-2" placeholder="Gram, Kg, ...">
+                            <input  type="text" class="form-control mt-2" placeholder="Gram, Kg, ...">
                         </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button @click="suaTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
+                    <button  type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
                 </div>
             </div>
         </div>
@@ -140,7 +140,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button @click="xoaTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
+                    <button  type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
                 </div>
             </div>
         </div>
@@ -157,15 +157,6 @@ export default {
                 { ten_san_pham: 'Cà Phê Sữa', ten_nguyen_lieu: 'Sữa Đặc', so_luong: 30, don_vi: 'ml' },
                 { ten_san_pham: 'Bạc Xỉu', ten_nguyen_lieu: 'Sữa Tươi', so_luong: 100, don_vi: 'ml' },
             ],
-            create_cong_thuc: {
-                ten_san_pham: '',
-                ten_nguyen_lieu: '',
-                so_luong: 0,
-                don_vi: ''
-            },
-            edit_cong_thuc: {},
-            index_edit: -1,
-            index_delete: -1
         }
     },
     mounted() {
@@ -179,25 +170,6 @@ export default {
                     this.list_cong_thuc = res.data.data;
                 })
         },
-        themTinh() {
-            this.list_cong_thuc.push({ ...this.create_cong_thuc });
-            alert("Thêm mới thành công (tĩnh)!");
-            this.create_cong_thuc = { ten_san_pham: '', ten_nguyen_lieu: '', so_luong: 0, don_vi: '' };
-        },
-        suaTinh() {
-            if (this.index_edit !== -1) {
-                this.list_cong_thuc[this.index_edit] = { ...this.edit_cong_thuc };
-                alert("Cập nhật thành công (tĩnh)!");
-                this.index_edit = -1;
-            }
-        },
-        xoaTinh() {
-            if (this.index_delete !== -1) {
-                this.list_cong_thuc.splice(this.index_delete, 1);
-                alert("Xóa thành công (tĩnh)!");
-                this.index_delete = -1;
-            }
-        }
     }
 }
 </script>

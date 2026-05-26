@@ -18,15 +18,13 @@
                         <div class="mb-2">
                             <label>Nhân Viên</label>
 
-                            <select v-model="create_phan_cong.id_nhan_vien" class="form-control mt-2">
+                            <select  class="form-control mt-2">
 
                                 <option value="">
                                     -- Chọn nhân viên --
                                 </option>
 
-                                <option v-for="(value, index) in list_nhan_vien" :key="index" :value="value.id">
-                                    {{ value.ho_va_ten }}
-                                </option>
+                                
 
                             </select>
                         </div>
@@ -34,15 +32,13 @@
                         <div class="mb-2">
                             <label>Ca Làm Việc</label>
 
-                            <select v-model="create_phan_cong.id_ca_lam_viec" class="form-control mt-2">
+                            <select  class="form-control mt-2">
 
                                 <option value="">
                                     -- Chọn ca làm việc --
                                 </option>
 
-                                <option v-for="(value, index) in list_ca_lam" :key="index" :value="value.id">
-                                    {{ value.ten_ca }}
-                                </option>
+                                
 
                             </select>
                         </div>
@@ -50,13 +46,13 @@
                         <div class="mb-2">
                             <label>Ghi Chú</label>
 
-                            <textarea v-model="create_phan_cong.ghi_chu" rows="3" class="form-control mt-2"></textarea>
+                            <textarea  rows="3" class="form-control mt-2"></textarea>
                         </div>
 
                         <div>
                             <label>Tình Trạng</label>
 
-                            <select v-model="create_phan_cong.tinh_trang" class="form-control mt-2">
+                            <select  class="form-control mt-2">
                                 <option value="1">Hoạt Động</option>
                                 <option value="0">Tạm Tắt</option>
                             </select>
@@ -66,7 +62,7 @@
 
                     <div class="card-footer text-end">
 
-                        <button @click="themPhanCongTinh()" class="btn btn-primary">
+                        <button  class="btn btn-primary">
                             Phân Công
                         </button>
 
@@ -147,13 +143,13 @@
                                         <td class="align-middle d-flex justify-content-center gap-2">
 
                                             <button
-                                                @click="edit_phan_cong = Object.assign({}, value); index_edit = index"
+                                                
                                                 class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                                 data-bs-target="#updateModal">
                                                 Cập nhật
                                             </button>
 
-                                            <button @click="index_delete = index" class="btn btn-danger btn-sm"
+                                            <button class="btn btn-danger btn-sm"
                                                 data-bs-toggle="modal" data-bs-target="#deleteModal">
                                                 Xóa
                                             </button>
@@ -198,15 +194,13 @@
                     <div class="mb-2">
                         <label>Nhân Viên</label>
 
-                        <select v-model="edit_phan_cong.id_nhan_vien" class="form-control mt-2">
+                        <select  class="form-control mt-2">
 
                             <option value="">
                                 -- Chọn nhân viên --
                             </option>
 
-                            <option v-for="(value, index) in list_nhan_vien" :key="index" :value="value.id">
-                                {{ value.ho_va_ten }}
-                            </option>
+                            
 
                         </select>
                     </div>
@@ -214,15 +208,13 @@
                     <div class="mb-2">
                         <label>Ca Làm Việc</label>
 
-                        <select v-model="edit_phan_cong.id_ca_lam_viec" class="form-control mt-2">
+                        <select  class="form-control mt-2">
 
                             <option value="">
                                 -- Chọn ca làm việc --
                             </option>
 
-                            <option v-for="(value, index) in list_ca_lam" :key="index" :value="value.id">
-                                {{ value.ten_ca }}
-                            </option>
+                            
 
                         </select>
                     </div>
@@ -230,13 +222,13 @@
                     <div class="mb-2">
                         <label>Ghi Chú</label>
 
-                        <textarea v-model="edit_phan_cong.ghi_chu" rows="3" class="form-control mt-2"></textarea>
+                        <textarea  rows="3" class="form-control mt-2"></textarea>
                     </div>
 
                     <div class="mb-2">
                         <label>Tình Trạng</label>
 
-                        <select v-model="edit_phan_cong.tinh_trang" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="1">Hoạt Động</option>
                             <option value="0">Tạm Tắt</option>
                         </select>
@@ -250,7 +242,7 @@
                         Đóng
                     </button>
 
-                    <button @click="capNhatPhanCongTinh()" type="button" class="btn btn-primary"
+                    <button  type="button" class="btn btn-primary"
                         data-bs-dismiss="modal">
                         Lưu thay đổi
                     </button>
@@ -292,7 +284,7 @@
                         Đóng
                     </button>
 
-                    <button @click="xoaPhanCongTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                    <button  type="button" class="btn btn-danger" data-bs-dismiss="modal">
                         Xác nhận xóa
                     </button>
 
@@ -318,18 +310,6 @@ export default {
 
             list_ca_lam: [],
 
-            create_phan_cong: {
-                id_nhan_vien: '',
-                id_ca_lam_viec: '',
-                ghi_chu: '',
-                tinh_trang: 1
-            },
-
-            edit_phan_cong: {},
-
-            index_edit: -1,
-
-            index_delete: -1
         }
     },
 
@@ -350,83 +330,6 @@ export default {
                     this.list_ca_lam = res.data.ca_lam;
 
                 });
-
-        },
-
-        themPhanCongTinh() {
-
-            const nhan_vien =
-                this.list_nhan_vien.find(
-                    v => v.id == this.create_phan_cong.id_nhan_vien
-                );
-
-            const ca_lam =
-                this.list_ca_lam.find(
-                    v => v.id == this.create_phan_cong.id_ca_lam_viec
-                );
-
-            const data = {
-
-                ...this.create_phan_cong,
-
-                ho_va_ten: nhan_vien.ho_va_ten,
-
-                ten_ca: ca_lam.ten_ca
-            };
-
-            this.list_phan_cong.push(data);
-
-            alert("Đã phân công ca làm thành công!");
-
-            this.create_phan_cong = {
-                id_nhan_vien: '',
-                id_ca_lam_viec: '',
-                ghi_chu: '',
-                tinh_trang: 1
-            };
-
-        },
-
-        capNhatPhanCongTinh() {
-
-            if (this.index_edit !== -1) {
-
-                const nhan_vien =
-                    this.list_nhan_vien.find(
-                        v => v.id == this.edit_phan_cong.id_nhan_vien
-                    );
-
-                const ca_lam =
-                    this.list_ca_lam.find(
-                        v => v.id == this.edit_phan_cong.id_ca_lam_viec
-                    );
-
-                this.list_phan_cong[this.index_edit] = {
-
-                    ...this.edit_phan_cong,
-
-                    ho_va_ten: nhan_vien.ho_va_ten,
-
-                    ten_ca: ca_lam.ten_ca
-                };
-
-                alert("Đã cập nhật thành công!");
-
-                this.index_edit = -1;
-            }
-
-        },
-
-        xoaPhanCongTinh() {
-
-            if (this.index_delete !== -1) {
-
-                this.list_phan_cong.splice(this.index_delete, 1);
-
-                alert("Đã xóa phân công thành công!");
-
-                this.index_delete = -1;
-            }
 
         }
 

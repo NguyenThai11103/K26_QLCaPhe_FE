@@ -18,21 +18,21 @@
                         <div class="mb-2">
                             <label>Tên Chức Vụ</label>
 
-                            <input v-model="create_chuc_vu.ten_chuc_vu" type="text" class="form-control mt-2"
+                            <input  type="text" class="form-control mt-2"
                                 placeholder="Nhập tên chức vụ">
                         </div>
 
                         <div class="mb-2">
                             <label>Slug Chức Vụ</label>
 
-                            <input v-model="create_chuc_vu.slug_chuc_vu" type="text" class="form-control mt-2"
+                            <input  type="text" class="form-control mt-2"
                                 placeholder="Nhập slug chức vụ">
                         </div>
 
                         <div>
                             <label>Tình Trạng</label>
 
-                            <select v-model="create_chuc_vu.tinh_trang" class="form-control mt-2">
+                            <select  class="form-control mt-2">
                                 <option value="1">Hoạt Động</option>
                                 <option value="0">Tạm Tắt</option>
                             </select>
@@ -42,7 +42,7 @@
 
                     <div class="card-footer text-end">
 
-                        <button @click="themChucVuTinh()" class="btn btn-primary">
+                        <button  class="btn btn-primary">
                             Thêm Chức Vụ
                         </button>
 
@@ -111,13 +111,13 @@
 
                                         <td class="align-middle d-flex justify-content-center gap-2">
 
-                                            <button @click="edit_chuc_vu = Object.assign({}, value); index_edit = index"
+                                            <button 
                                                 class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                                 data-bs-target="#updateModal">
                                                 Cập nhật
                                             </button>
 
-                                            <button @click="index_delete = index" class="btn btn-danger btn-sm"
+                                            <button  class="btn btn-danger btn-sm"
                                                 data-bs-toggle="modal" data-bs-target="#deleteModal">
                                                 Xóa
                                             </button>
@@ -162,19 +162,19 @@
                     <div class="mb-2">
                         <label>Tên Chức Vụ</label>
 
-                        <input v-model="edit_chuc_vu.ten_chuc_vu" type="text" class="form-control mt-2">
+                        <input  type="text" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>Slug Chức Vụ</label>
 
-                        <input v-model="edit_chuc_vu.slug_chuc_vu" type="text" class="form-control mt-2">
+                        <input  type="text" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>Tình Trạng</label>
 
-                        <select v-model="edit_chuc_vu.tinh_trang" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="1">Hoạt Động</option>
                             <option value="0">Tạm Tắt</option>
                         </select>
@@ -188,7 +188,7 @@
                         Đóng
                     </button>
 
-                    <button @click="capNhatChucVuTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                    <button  type="button" class="btn btn-primary" data-bs-dismiss="modal">
                         Lưu thay đổi
                     </button>
 
@@ -229,7 +229,7 @@
                         Đóng
                     </button>
 
-                    <button @click="xoaChucVuTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                    <button  type="button" class="btn btn-danger" data-bs-dismiss="modal">
                         Xác nhận xóa
                     </button>
 
@@ -249,19 +249,7 @@ export default {
     data() {
         return {
 
-            list_chuc_vu: [],
-
-            create_chuc_vu: {
-                ten_chuc_vu: '',
-                slug_chuc_vu: '',
-                tinh_trang: 1
-            },
-
-            edit_chuc_vu: {},
-
-            index_edit: -1,
-
-            index_delete: -1
+            list_chuc_vu: []
         }
     },
 
@@ -280,52 +268,6 @@ export default {
                     this.list_chuc_vu = res.data.data;
 
                 });
-
-        },
-
-        themChucVuTinh() {
-
-            const data = {
-                ...this.create_chuc_vu
-            };
-
-            this.list_chuc_vu.push(data);
-
-            alert("Đã thêm chức vụ mới!");
-
-            this.create_chuc_vu = {
-                ten_chuc_vu: '',
-                slug_chuc_vu: '',
-                tinh_trang: 1
-            };
-
-        },
-
-        capNhatChucVuTinh() {
-
-            if (this.index_edit !== -1) {
-
-                this.list_chuc_vu[this.index_edit] = {
-                    ...this.edit_chuc_vu
-                };
-
-                alert("Đã cập nhật thành công!");
-
-                this.index_edit = -1;
-            }
-
-        },
-
-        xoaChucVuTinh() {
-
-            if (this.index_delete !== -1) {
-
-                this.list_chuc_vu.splice(this.index_delete, 1);
-
-                alert("Đã xóa chức vụ thành công!");
-
-                this.index_delete = -1;
-            }
 
         }
 

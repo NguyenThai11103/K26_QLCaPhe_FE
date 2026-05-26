@@ -12,11 +12,7 @@
                             <b>DANH SÁCH HÓA ĐƠN</b>
                         </h5>
 
-                        <button
-                            class="btn btn-primary"
-                            data-bs-toggle="modal"
-                            data-bs-target="#createModal"
-                        >
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
                             Thêm mới
                         </button>
 
@@ -42,10 +38,7 @@
 
                             <tbody>
 
-                                <template
-                                    v-for="(value, index) in list_hoa_don"
-                                    :key="index"
-                                >
+                                <template v-for="(value, index) in list_hoa_don" :key="index">
 
                                     <tr class="text-center">
 
@@ -71,17 +64,11 @@
 
                                         <td class="align-middle">
 
-                                            <button
-                                                v-if="value.tinh_trang == 1"
-                                                class="btn btn-warning w-100 btn-sm"
-                                            >
+                                            <button v-if="value.tinh_trang == 1" class="btn btn-warning w-100 btn-sm">
                                                 Chờ thanh toán
                                             </button>
 
-                                            <button
-                                                v-else
-                                                class="btn btn-success w-100 btn-sm"
-                                            >
+                                            <button v-else class="btn btn-success w-100 btn-sm">
                                                 Đã thanh toán
                                             </button>
 
@@ -89,21 +76,13 @@
 
                                         <td class="align-middle d-flex justify-content-center gap-2">
 
-                                            <button
-                                                @click="edit_hoa_don = Object.assign({}, value); index_edit = index"
-                                                class="btn btn-primary btn-sm"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#updateModal"
-                                            >
+                                            <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#updateModal">
                                                 Cập nhật
                                             </button>
 
-                                            <button
-                                                @click="index_delete = index"
-                                                class="btn btn-danger btn-sm"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#deleteModal"
-                                            >
+                                            <button class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#deleteModal">
                                                 Xóa
                                             </button>
 
@@ -127,11 +106,7 @@
     </div>
 
     <!-- CREATE -->
-    <div
-        class="modal fade"
-        id="createModal"
-        tabindex="-1"
-    >
+    <div class="modal fade" id="createModal" tabindex="-1">
         <div class="modal-dialog">
 
             <div class="modal-content">
@@ -142,11 +117,7 @@
                         Thêm mới hóa đơn
                     </h1>
 
-                    <button
-                        type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                    ></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 
                 </div>
 
@@ -155,50 +126,31 @@
                     <div class="mb-2">
                         <label>Mã Hóa Đơn</label>
 
-                        <input
-                            v-model="create_hoa_don.ma_hoa_don"
-                            type="text"
-                            class="form-control mt-2"
-                        >
+                        <input type="text" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>ID Bàn</label>
 
-                        <input
-                            v-model="create_hoa_don.id_ban"
-                            type="number"
-                            class="form-control mt-2"
-                        >
+                        <input type="number" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>ID Khách Hàng</label>
 
-                        <input
-                            v-model="create_hoa_don.id_khach_hang"
-                            type="number"
-                            class="form-control mt-2"
-                        >
+                        <input type="number" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>Tổng Tiền</label>
 
-                        <input
-                            v-model="create_hoa_don.tong_tien"
-                            type="number"
-                            class="form-control mt-2"
-                        >
+                        <input type="number" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>Tình Trạng</label>
 
-                        <select
-                            v-model="create_hoa_don.tinh_trang"
-                            class="form-control mt-2"
-                        >
+                        <select class="form-control mt-2">
                             <option value="1">Chờ thanh toán</option>
                             <option value="0">Đã thanh toán</option>
                         </select>
@@ -208,20 +160,11 @@
 
                 <div class="modal-footer">
 
-                    <button
-                        type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal"
-                    >
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         Đóng
                     </button>
 
-                    <button
-                        @click="themHoaDonTinh()"
-                        type="button"
-                        class="btn btn-primary"
-                        data-bs-dismiss="modal"
-                    >
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
                         Xác nhận thêm
                     </button>
 
@@ -233,11 +176,7 @@
     </div>
 
     <!-- UPDATE -->
-    <div
-        class="modal fade"
-        id="updateModal"
-        tabindex="-1"
-    >
+    <div class="modal fade" id="updateModal" tabindex="-1">
         <div class="modal-dialog">
 
             <div class="modal-content">
@@ -248,11 +187,7 @@
                         Cập nhật hóa đơn
                     </h1>
 
-                    <button
-                        type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                    ></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 
                 </div>
 
@@ -261,50 +196,31 @@
                     <div class="mb-2">
                         <label>Mã Hóa Đơn</label>
 
-                        <input
-                            v-model="edit_hoa_don.ma_hoa_don"
-                            type="text"
-                            class="form-control mt-2"
-                        >
+                        <input  type="text" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>ID Bàn</label>
 
-                        <input
-                            v-model="edit_hoa_don.id_ban"
-                            type="number"
-                            class="form-control mt-2"
-                        >
+                        <input  type="number" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>ID Khách Hàng</label>
 
-                        <input
-                            v-model="edit_hoa_don.id_khach_hang"
-                            type="number"
-                            class="form-control mt-2"
-                        >
+                        <input  type="number" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>Tổng Tiền</label>
 
-                        <input
-                            v-model="edit_hoa_don.tong_tien"
-                            type="number"
-                            class="form-control mt-2"
-                        >
+                        <input  type="number" class="form-control mt-2">
                     </div>
 
                     <div class="mb-2">
                         <label>Tình Trạng</label>
 
-                        <select
-                            v-model="edit_hoa_don.tinh_trang"
-                            class="form-control mt-2"
-                        >
+                        <select  class="form-control mt-2">
                             <option value="1">Chờ thanh toán</option>
                             <option value="0">Đã thanh toán</option>
                         </select>
@@ -314,20 +230,11 @@
 
                 <div class="modal-footer">
 
-                    <button
-                        type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal"
-                    >
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         Đóng
                     </button>
 
-                    <button
-                        @click="capNhatHoaDonTinh()"
-                        type="button"
-                        class="btn btn-primary"
-                        data-bs-dismiss="modal"
-                    >
+                    <button  type="button" class="btn btn-primary" data-bs-dismiss="modal">
                         Lưu thay đổi
                     </button>
 
@@ -339,11 +246,7 @@
     </div>
 
     <!-- DELETE -->
-    <div
-        class="modal fade"
-        id="deleteModal"
-        tabindex="-1"
-    >
+    <div class="modal fade" id="deleteModal" tabindex="-1">
         <div class="modal-dialog">
 
             <div class="modal-content">
@@ -354,20 +257,13 @@
                         Xóa hóa đơn
                     </h1>
 
-                    <button
-                        type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                    ></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 
                 </div>
 
                 <div class="modal-body">
 
-                    <div
-                        class="alert alert-danger"
-                        role="alert"
-                    >
+                    <div class="alert alert-danger" role="alert">
                         Bạn có chắc chắn muốn xóa hóa đơn này không?
                     </div>
 
@@ -375,20 +271,11 @@
 
                 <div class="modal-footer">
 
-                    <button
-                        type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal"
-                    >
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         Đóng
                     </button>
 
-                    <button
-                        @click="xoaHoaDonTinh()"
-                        type="button"
-                        class="btn btn-danger"
-                        data-bs-dismiss="modal"
-                    >
+                    <button  type="button" class="btn btn-danger" data-bs-dismiss="modal">
                         Xác nhận xóa
                     </button>
 
@@ -408,21 +295,7 @@ export default {
     data() {
         return {
 
-            list_hoa_don: [],
-
-            create_hoa_don: {
-                ma_hoa_don: '',
-                id_ban: '',
-                id_khach_hang: '',
-                tong_tien: 0,
-                tinh_trang: 1
-            },
-
-            edit_hoa_don: {},
-
-            index_edit: -1,
-
-            index_delete: -1
+            list_hoa_don: []
         }
     },
 
@@ -444,63 +317,6 @@ export default {
 
         },
 
-        themHoaDonTinh() {
-
-            const data = {
-
-                ...this.create_hoa_don,
-
-                ten_ban: 'Bàn ' + (this.create_hoa_don.id_ban || ''),
-
-                ho_va_ten: 'Khách ' + (this.create_hoa_don.id_khach_hang || '')
-            };
-
-            this.list_hoa_don.push(data);
-
-            alert("Đã thêm hóa đơn mới!");
-
-            this.create_hoa_don = {
-                ma_hoa_don: '',
-                id_ban: '',
-                id_khach_hang: '',
-                tong_tien: 0,
-                tinh_trang: 1
-            };
-
-        },
-
-        capNhatHoaDonTinh() {
-
-            if (this.index_edit !== -1) {
-
-                this.list_hoa_don[this.index_edit] = {
-
-                    ...this.edit_hoa_don,
-
-                    ten_ban: 'Bàn ' + (this.edit_hoa_don.id_ban || ''),
-
-                    ho_va_ten: 'Khách ' + (this.edit_hoa_don.id_khach_hang || '')
-                };
-
-                alert("Đã cập nhật thành công!");
-
-                this.index_edit = -1;
-            }
-
-        },
-
-        xoaHoaDonTinh() {
-
-            if (this.index_delete !== -1) {
-
-                this.list_hoa_don.splice(this.index_delete, 1);
-
-                alert("Đã xóa hóa đơn thành công!");
-
-                this.index_delete = -1;
-            }
-
-        }
 
     }
 

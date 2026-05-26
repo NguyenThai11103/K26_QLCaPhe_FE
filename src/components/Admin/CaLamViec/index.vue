@@ -12,27 +12,27 @@
                     <div class="card-body">
                         <div class="mb-2">
                             <label>Tên Ca</label>
-                            <input v-model="create_ca.ten_ca" type="text" class="form-control mt-2"
+                            <input  type="text" class="form-control mt-2"
                                 placeholder="Ví dụ: Ca Sáng" />
                         </div>
                         <div class="mb-2">
                             <label>Giờ Bắt Đầu</label>
-                            <input v-model="create_ca.gio_bat_dau" type="time" class="form-control mt-2" />
+                            <input  type="time" class="form-control mt-2" />
                         </div>
                         <div class="mb-2">
                             <label>Giờ Kết Thúc</label>
-                            <input v-model="create_ca.gio_ket_thuc" type="time" class="form-control mt-2" />
+                            <input  type="time" class="form-control mt-2" />
                         </div>
                         <div>
                             <label>Tình Trạng</label>
-                            <select v-model="create_ca.tinh_trang" class="form-control mt-2">
+                            <select  class="form-control mt-2">
                                 <option value="1">Hoạt Động</option>
                                 <option value="0">Tạm Tắt</option>
                             </select>
                         </div>
                     </div>
                     <div class="card-footer text-end">
-                        <button @click="themCaLamTinh()" class="btn btn-primary">
+                        <button  class="btn btn-primary">
                             Thêm Ca Làm
                         </button>
                     </div>
@@ -82,13 +82,10 @@
                                             </button>
                                         </td>
                                         <td class="align-middle d-flex justify-content-center gap-2">
-                                            <button @click="
-                                                edit_ca = Object.assign({}, value);
-                                            index_edit = index;
-                                            " class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#updateModal">
+                                            <button  class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#updateModal">
                                                 Cập nhật
                                             </button>
-                                            <button @click="index_delete = index" class="btn btn-danger"
+                                            <button  class="btn btn-danger"
                                                 data-bs-toggle="modal" data-bs-target="#deleteModal">
                                                 Xóa
                                             </button>
@@ -113,19 +110,19 @@
                 <div class="modal-body">
                     <div class="mb-2">
                         <label>Tên Ca</label>
-                        <input v-model="edit_ca.ten_ca" type="text" class="form-control mt-2" />
+                        <input  type="text" class="form-control mt-2" />
                     </div>
                     <div class="mb-2">
                         <label>Giờ Bắt Đầu</label>
-                        <input v-model="edit_ca.gio_bat_dau" type="time" class="form-control mt-2" />
+                        <input  type="time" class="form-control mt-2" />
                     </div>
                     <div class="mb-2">
                         <label>Giờ Kết Thúc</label>
-                        <input v-model="edit_ca.gio_ket_thuc" type="time" class="form-control mt-2" />
+                        <input  type="time" class="form-control mt-2" />
                     </div>
                     <div class="mb-2">
                         <label>Tình Trạng</label>
-                        <select v-model="edit_ca.tinh_trang" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="1">Hoạt Động</option>
                             <option value="0">Tạm Tắt</option>
                         </select>
@@ -135,7 +132,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         Đóng
                     </button>
-                    <button @click="capNhatCaLamTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                    <button  type="button" class="btn btn-primary" data-bs-dismiss="modal">
                         Lưu thay đổi
                     </button>
                 </div>
@@ -159,7 +156,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                         Đóng
                     </button>
-                    <button @click="xoaCaLamTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                    <button  type="button" class="btn btn-danger" data-bs-dismiss="modal">
                         Xác nhận xóa
                     </button>
                 </div>
@@ -173,20 +170,8 @@ import axios from "axios";
 export default {
     data() {
         return {
-            list_ca: [],
+            list_ca: []
 
-            create_ca: {
-                ten_ca: "",
-                gio_bat_dau: "",
-                gio_ket_thuc: "",
-                tinh_trang: 1,
-            },
-
-            edit_ca: {},
-
-            index_edit: -1,
-
-            index_delete: -1,
         };
     },
 
@@ -201,46 +186,8 @@ export default {
                 .then((res) => {
                     this.list_ca = res.data.data;
                 });
-        },
+        }
 
-        themCaLamTinh() {
-            const data = {
-                ...this.create_ca,
-            };
-
-            this.list_ca.push(data);
-
-            alert("Đã thêm ca làm mới!");
-
-            this.create_ca = {
-                ten_ca: "",
-                gio_bat_dau: "",
-                gio_ket_thuc: "",
-                tinh_trang: 1,
-            };
-        },
-
-        capNhatCaLamTinh() {
-            if (this.index_edit !== -1) {
-                this.list_ca[this.index_edit] = {
-                    ...this.edit_ca,
-                };
-
-                alert("Đã cập nhật thành công!");
-
-                this.index_edit = -1;
-            }
-        },
-
-        xoaCaLamTinh() {
-            if (this.index_delete !== -1) {
-                this.list_ca.splice(this.index_delete, 1);
-
-                alert("Đã xóa ca làm thành công!");
-
-                this.index_delete = -1;
-            }
-        },
     },
 };
 </script>

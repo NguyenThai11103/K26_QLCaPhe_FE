@@ -9,15 +9,15 @@
                     <div class="card-body">
                         <div class=" mt-2 mb-3">
                             <label>Tên Khu Vực</label>
-                            <input v-model="create_khu_vuc.ten_khu_vuc" type="text" class="form-control mt-2" placeholder="Nhập tên khu vực">
+                            <input type="text" class="form-control mt-2" placeholder="Nhập tên khu vực">
                         </div>
                         <div class=" mt-2 mb-3">
                             <label>Mô Tả</label>
-                            <textarea v-model="create_khu_vuc.mo_ta" class="form-control mt-2" rows="3" placeholder="Nhập mô tả khu vực"></textarea>
+                            <textarea class="form-control mt-2" rows="3" placeholder="Nhập mô tả khu vực"></textarea>
                         </div>
                     </div>
                     <div class="card-footer text-end">
-                        <button @click="themKhuVucTinh()" class="btn btn-primary">Thêm Mới</button>
+                        <button class="btn btn-primary">Thêm Mới</button>
                     </div>
                 </div>
             </div>
@@ -44,11 +44,11 @@
                                     <td class="align-middle">{{ value.ten_khu_vuc }}</td>
                                     <td class="align-middle">{{ value.mo_ta }}</td>
                                     <td class="align-middle d-flex justify-content-center gap-2">
-                                        <button @click="edit_khu_vuc = Object.assign({}, value); index_edit = index" class="btn btn-primary" data-bs-toggle="modal"
+                                        <button class="btn btn-primary" data-bs-toggle="modal"
                                             data-bs-target="#updateModal">
                                             Cập nhật
                                         </button>
-                                        <button @click="index_delete = index" class="btn btn-danger" data-bs-toggle="modal"
+                                        <button class="btn btn-danger" data-bs-toggle="modal"
                                             data-bs-target="#deleteModal">
                                             Xóa
                                         </button>
@@ -70,17 +70,20 @@
                 </div>
                 <div class="modal-body">
                     <div class=" mt-2 mb-3">
-                            <label>Tên Khu Vực</label>
-                            <input v-model="edit_khu_vuc.ten_khu_vuc" type="text" class="form-control mt-2" placeholder="Nhập tên khu vực">
-                        </div>
-                        <div class=" mt-2 mb-3">
-                            <label>Mô Tả</label>
-                            <textarea v-model="edit_khu_vuc.mo_ta" class="form-control mt-2" rows="3" placeholder="Nhập mô tả khu vực"></textarea>
-                        </div>
+                        <label>Tên Khu Vực</label>
+                        <input  type="text" class="form-control mt-2"
+                            placeholder="Nhập tên khu vực">
+                    </div>
+                    <div class=" mt-2 mb-3">
+                        <label>Mô Tả</label>
+                        <textarea  class="form-control mt-2" rows="3"
+                            placeholder="Nhập mô tả khu vực"></textarea>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button @click="capNhatKhuVucTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
+                    <button  type="button" class="btn btn-primary"
+                        data-bs-dismiss="modal">Lưu thay đổi</button>
                 </div>
             </div>
         </div>
@@ -100,7 +103,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button @click="xoaKhuVucTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
+                    <button  type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác
+                        nhận xóa</button>
                 </div>
             </div>
         </div>
@@ -113,14 +117,7 @@ export default {
     name: 'KhuVucBan',
     data() {
         return {
-            list_khu_vuc: [],
-            create_khu_vuc: {
-                ten_khu_vuc: '',
-                mo_ta: ''
-            },
-            edit_khu_vuc: {},
-            index_edit: -1,
-            index_delete: -1
+            list_khu_vuc: []
         }
     },
     mounted() {
@@ -133,25 +130,6 @@ export default {
                 .then((res) => {
                     this.list_khu_vuc = res.data.data;
                 })
-        },
-        themKhuVucTinh() {
-            this.list_khu_vuc.push({ ...this.create_khu_vuc });
-            alert("Thêm thành công (tĩnh)!");
-            this.create_khu_vuc = { ten_khu_vuc: '', mo_ta: '' };
-        },
-        capNhatKhuVucTinh() {
-            if (this.index_edit !== -1) {
-                this.list_khu_vuc[this.index_edit] = { ...this.edit_khu_vuc };
-                alert("Cập nhật thành công (tĩnh)!");
-                this.index_edit = -1;
-            }
-        },
-        xoaKhuVucTinh() {
-            if (this.index_delete !== -1) {
-                this.list_khu_vuc.splice(this.index_delete, 1);
-                alert("Xóa thành công (tĩnh)!");
-                this.index_delete = -1;
-            }
         }
     }
 }

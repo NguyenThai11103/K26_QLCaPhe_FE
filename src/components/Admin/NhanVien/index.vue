@@ -9,23 +9,23 @@
                     <div class="card-body">
                         <div class="mb-2">
                             <label>Họ và Tên</label>
-                            <input v-model="create_nhan_vien.ho_va_ten" type="text" class="form-control mt-2" placeholder="Nhập vào họ và tên">
+                            <input  type="text" class="form-control mt-2" placeholder="Nhập vào họ và tên">
                         </div>
                         <div class="mb-2">
                             <label>Email</label>
-                            <input v-model="create_nhan_vien.email" type="email" class="form-control mt-2" placeholder="Nhập email">
+                            <input  type="email" class="form-control mt-2" placeholder="Nhập email">
                         </div>
                         <div class="mb-2">
                             <label>Mật Khẩu</label>
-                            <input v-model="create_nhan_vien.mat_khau" type="password" class="form-control mt-2" placeholder="Nhập mật khẩu">
+                            <input  type="password" class="form-control mt-2" placeholder="Nhập mật khẩu">
                         </div>
                         <div class="mb-2">
                             <label>Số Điện Thoại</label>
-                            <input v-model="create_nhan_vien.so_dien_thoai" type="tel" class="form-control mt-2" placeholder="Nhập số điện thoại">
+                            <input type="tel" class="form-control mt-2" placeholder="Nhập số điện thoại">
                         </div>
                         <div class="mb-2">
                             <label>Chức Vụ</label>
-                            <select v-model="create_nhan_vien.ten_chuc_vu" class="form-control mt-2">
+                            <select  class="form-control mt-2">
                                 <option value="">-- Chọn chức vụ --</option>
                                 <option value="Quản Lý">Quản Lý</option>
                                 <option value="Nhân Viên">Nhân Viên</option>
@@ -33,14 +33,14 @@
                         </div>
                         <div>
                             <label>Tình Trạng</label>
-                            <select v-model="create_nhan_vien.tinh_trang" class="form-control mt-2">
+                            <select  class="form-control mt-2">
                                 <option value="1">Hoạt Động</option>
                                 <option value="0">Tạm Tắt</option>
                             </select>
                         </div>
                     </div>
                     <div class="card-footer text-end">
-                        <button @click="themNhanVienTinh()" class="btn btn-primary">Thêm Nhân Viên</button>
+                        <button  class="btn btn-primary">Thêm Nhân Viên</button>
                     </div>
                 </div>
             </div>
@@ -76,9 +76,9 @@
                                             <button v-else class="btn btn-secondary w-100 btn-sm">Tạm Tắt</button>
                                         </td>
                                         <td class="align-middle d-flex justify-content-center gap-2">
-                                            <button @click="edit_nhan_vien = Object.assign({}, value); index_edit = index" class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                                            <button  class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                                 data-bs-target="#updateModal">Cập nhật</button>
-                                            <button @click="index_delete = index" class="btn btn-danger btn-sm" data-bs-toggle="modal"
+                                            <button  class="btn btn-danger btn-sm" data-bs-toggle="modal"
                                                 data-bs-target="#deleteModal">Xóa</button>
                                         </td>
                                     </tr>
@@ -100,23 +100,23 @@
                 <div class="modal-body">
                     <div class="mb-2">
                         <label>Họ và Tên</label>
-                        <input v-model="edit_nhan_vien.ho_va_ten" type="text" class="form-control mt-2" placeholder="Nhập vào họ và tên">
+                        <input  type="text" class="form-control mt-2" placeholder="Nhập vào họ và tên">
                     </div>
                     <div class="mb-2">
                         <label>Email</label>
-                        <input v-model="edit_nhan_vien.email" type="email" class="form-control mt-2" placeholder="Nhập email">
+                        <input  type="email" class="form-control mt-2" placeholder="Nhập email">
                     </div>
                     <div class="mb-2">
                         <label>Mật Khẩu</label>
-                        <input v-model="edit_nhan_vien.mat_khau" type="password" class="form-control mt-2" placeholder="Nhập mật khẩu">
+                        <input  type="password" class="form-control mt-2" placeholder="Nhập mật khẩu">
                     </div>
                     <div class="mb-2">
                         <label>Số Điện Thoại</label>
-                        <input v-model="edit_nhan_vien.so_dien_thoai" type="tel" class="form-control mt-2" placeholder="Nhập số điện thoại">
+                        <input  type="tel" class="form-control mt-2" placeholder="Nhập số điện thoại">
                     </div>
                     <div class="mb-2">
                         <label>Chức Vụ</label>
-                        <select v-model="edit_nhan_vien.ten_chuc_vu" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="">-- Chọn chức vụ --</option>
                             <option value="Quản Lý">Quản Lý</option>
                             <option value="Nhân Viên">Nhân Viên</option>
@@ -124,7 +124,7 @@
                     </div>
                     <div class="mb-2">
                         <label>Tình Trạng</label>
-                        <select v-model="edit_nhan_vien.tinh_trang" class="form-control mt-2">
+                        <select  class="form-control mt-2">
                             <option value="1">Hoạt Động</option>
                             <option value="0">Tạm Tắt</option>
                         </select>
@@ -132,7 +132,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button @click="capNhatNhanVienTinh()" type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
+                    <button  type="button" class="btn btn-primary" data-bs-dismiss="modal">Lưu thay đổi</button>
                 </div>
             </div>
         </div>
@@ -152,7 +152,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                    <button @click="xoaNhanVienTinh()" type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
+                    <button  type="button" class="btn btn-danger" data-bs-dismiss="modal">Xác nhận xóa</button>
                 </div>
             </div>
         </div>
@@ -165,18 +165,7 @@ export default {
     data() {
         return {
             list_nhan_vien: [],
-            create_nhan_vien: {
-                ho_va_ten: '',
-                email: '',
-                mat_khau: '',
-                so_dien_thoai: '',
-                ten_chuc_vu: '',
-                tinh_trang: 1
-            },
-            edit_nhan_vien: {},
-            delete_nhan_vien: {},
-            index_edit: -1,
-            index_delete: -1
+           
         }
     },
     mounted() {
@@ -190,35 +179,6 @@ export default {
                     this.list_nhan_vien = res.data.data;
                 })
         },
-        themNhanVienTinh() {
-            const nv_moi = { ...this.create_nhan_vien };
-            this.list_nhan_vien.push(nv_moi);
-            alert("Đã thêm nhân viên mới (tĩnh)!");
-            this.create_nhan_vien = {
-                ho_va_ten: '',
-                email: '',
-                mat_khau: '',
-                so_dien_thoai: '',
-                ten_chuc_vu: '',
-                tinh_trang: 1
-            };
-        },
-
-        capNhatNhanVienTinh() {
-            if (this.index_edit !== -1) {
-                this.list_nhan_vien[this.index_edit] = { ...this.edit_nhan_vien };
-                alert("Đã cập nhật thành công!");
-                this.index_edit = -1;
-            }
-        },
-
-        xoaNhanVienTinh() {
-            if (this.index_delete !== -1) {
-                this.list_nhan_vien.splice(this.index_delete, 1);
-                alert("Đã xóa nhân viên thành công!");
-                this.index_delete = -1;
-            }
-        }
     },
 }
 </script>
